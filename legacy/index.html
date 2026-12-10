@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b25">
+  <meta name="description" content="Crée et partage une carte de Noël personnalisée avec Magie de Noël.">
+  <title>Magie de Noël — Une attention qui brille</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="snow" aria-hidden="true" id="snow"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Magie de Noël, accueil"><span class="brand-mark">✦</span> Magie de Noël</a>
+    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false">
+      <span aria-hidden="true">♫</span> <span id="soundLabel">Activer la musique</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="homeView">
+      <div class="eyebrow"><span>✧</span> LA SAISON DES PETITES ATTENTIONS <span>✧</span></div>
+      <h1>Faites briller<br><em>la magie de Noël</em></h1>
+      <p class="intro">Un prénom, un lien, et une jolie surprise à partager avec ceux qui comptent.</p>
+
+      <div class="scene" aria-hidden="true">
+        <div class="moon"></div>
+        <div class="tree tree-back">🎄</div>
+        <div class="tree">🎄</div>
+        <div class="gift gift-one">🎁</div>
+        <div class="gift gift-two">🎁</div>
+        <div class="sparkle sparkle-one">✧</div>
+        <div class="sparkle sparkle-two">✦</div>
+      </div>
+
+      <form class="create-card" id="createForm">
+        <label for="recipient">À qui souhaitez-vous envoyer un vœu ?</label>
+        <div class="input-row">
+          <input id="recipient" name="recipient" maxlength="45" autocomplete="name" placeholder="Écrivez son prénom…" required>
+          <button class="primary-button" type="submit">Créer ma carte <span>→</span></button>
+        </div>
+        <p class="form-note">Votre carte sera accessible grâce à un lien personnel.</p>
+      </form>
+      <div class="share-hint">FAIT AVEC <span>♥</span> POUR ÊTRE PARTAGÉ</div>
+    </section>
+
+    <section class="greeting-view hidden" id="greetingView" aria-live="polite">
+      <div class="santa-intro" id="santaIntro">
+        <div class="santa-glow"></div>
+        <div class="santa-figure" aria-hidden="true">
+          <svg class="santa-svg" viewBox="0 0 320 360" role="img" aria-label="Père Noël qui salue">
+            <defs>
+              <linearGradient id="coat" x2="0.9" y2="1"><stop stop-color="#f04b45"/><stop offset="1" stop-color="#8f1020"/></linearGradient>
+              <linearGradient id="fur" x2="0" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#d9d1c3"/></linearGradient>
+              <radialGradient id="face"><stop stop-color="#ffd9b4"/><stop offset="1" stop-color="#d99570"/></radialGradient>
+              <filter id="santaShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="7"/><feOffset dy="8"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <ellipse cx="160" cy="337" rx="92" ry="15" fill="#000" opacity=".22"/>
+            <g filter="url(#santaShadow)">
+              <!-- bottes et pantalon -->
+              <path d="M105 275 Q102 310 91 321 Q77 337 103 341 L151 341 Q164 333 147 320 L151 279Z" fill="#5a1720" stroke="#3d1018" stroke-width="5"/>
+              <path d="M169 278 L174 319 Q164 332 177 341 L224 341 Q247 338 226 321 L212 275Z" fill="#671923" stroke="#3d1018" stroke-width="5"/>
+              <path d="M85 328 Q112 315 151 331 L151 343 L88 343 Q74 339 85 328Z" fill="#211c1a"/><path d="M176 331 Q204 314 235 330 Q246 342 229 344 L177 344Z" fill="#211c1a"/>
+              <!-- manteau -->
+              <path d="M95 158 Q112 128 160 128 Q211 128 228 161 L245 286 Q204 312 78 286Z" fill="url(#coat)" stroke="#761321" stroke-width="7"/>
+              <path d="M143 139 L160 154 L179 139 L190 290 L130 290Z" fill="url(#fur)" stroke="#d0c4b1" stroke-width="3"/>
+              <path d="M85 275 Q158 291 239 275 L245 298 Q160 320 78 298Z" fill="url(#fur)" stroke="#d0c4b1" stroke-width="4"/>
+              <circle cx="160" cy="190" r="6" fill="#d7b56a"/><circle cx="160" cy="222" r="6" fill="#d7b56a"/><circle cx="160" cy="254" r="6" fill="#d7b56a"/>
+              <!-- bras gauche -->
+              <path d="M105 165 Q72 172 61 214 L47 255 Q42 274 61 281 Q79 284 86 264 L119 202Z" fill="url(#coat)" stroke="#761321" stroke-width="7"/>
+              <path d="M45 250 Q63 261 82 259 L74 283 Q53 294 39 277Z" fill="url(#fur)"/>
+              <!-- bras droit levé -->
+              <g class="santa-arm-right" transform="translate(218 170)">
+                <path d="M0 0 Q29 -11 43 -43 L57 -83 Q62 -101 81 -94 Q99 -87 89 -67 L68 -12 Q54 28 16 38Z" fill="url(#coat)" stroke="#761321" stroke-width="7"/>
+                <path d="M68 -96 Q85 -106 101 -93 L96 -70 Q78 -63 64 -77Z" fill="url(#fur)" stroke="#d0c4b1" stroke-width="3"/>
+                <path d="M78 -90 Q82 -116 101 -120 Q119 -122 123 -105 Q127 -93 115 -87 L105 -72 Q93 -62 83 -76Z" fill="url(#face)" stroke="#b77758" stroke-width="3"/>
+                <path d="M104 -116 Q117 -132 125 -118 Q131 -105 117 -98" fill="url(#fur)"/>
+                <path d="M119 -109 Q132 -125 139 -111" fill="none" stroke="#d99570" stroke-width="8" stroke-linecap="round"/>
+              </g>
+              <!-- tête et oreilles -->
+              <path d="M111 74 Q160 36 209 74 L218 139 Q207 176 160 178 Q113 176 102 139Z" fill="url(#face)" stroke="#b77758" stroke-width="4"/>
+              <ellipse cx="103" cy="117" rx="12" ry="18" fill="#e6ae8c"/><ellipse cx="217" cy="117" rx="12" ry="18" fill="#e6ae8c"/>
+              <!-- bonnet -->
+              <path d="M99 91 Q93 35 148 20 Q195 8 222 66 L205 88 Q160 66 112 99Z" fill="url(#coat)" stroke="#871523" stroke-width="5"/>
+              <path d="M99 88 Q154 63 218 80 L225 100 Q161 80 101 110Z" fill="url(#fur)" stroke="#d0c4b1" stroke-width="4"/>
+              <circle cx="148" cy="18" r="17" fill="url(#fur)"/><circle cx="148" cy="18" r="7" fill="#fff"/>
+              <!-- visage -->
+              <path d="M128 112 Q139 101 150 112" fill="none" stroke="#633d30" stroke-width="4" stroke-linecap="round"/><path d="M173 112 Q185 101 195 112" fill="none" stroke="#633d30" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="140" cy="126" rx="5" ry="7" fill="#30251f"/><ellipse cx="184" cy="126" rx="5" ry="7" fill="#30251f"/>
+              <ellipse cx="160" cy="140" rx="12" ry="9" fill="#d8896e"/>
+              <!-- moustache et barbe -->
+              <path d="M157 145 Q135 129 117 145 Q109 160 135 160 Q150 158 160 150 Q172 161 190 158 Q211 151 197 140 Q177 129 163 145Z" fill="url(#fur)" stroke="#d0c4b1" stroke-width="3"/>
+              <path d="M113 153 Q105 186 137 204 Q160 222 183 204 Q215 183 207 151 Q188 170 160 169 Q132 169 113 153Z" fill="url(#fur)" stroke="#d0c4b1" stroke-width="4"/>
+              <path d="M140 177 Q160 186 180 177" fill="none" stroke="#c7bcae" stroke-width="3" stroke-linecap="round"/>
+              <path d="M151 158 Q160 164 169 158" fill="none" stroke="#9d5548" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="126" cy="139" r="9" fill="#f18b83" opacity=".45"/><circle cx="194" cy="139" r="9" fill="#f18b83" opacity=".45"/>
+            </g>
+          </svg>
+        </div>
+        <p class="santa-line">Ho ho ho ! Une surprise de Noël t'attend…</p>
+        <span class="intro-stars" aria-hidden="true">✦　❄　✧</span>
+      </div>
+      <div class="stage" id="cardStage">
+        <div class="curtain curtain-left" aria-hidden="true"></div>
+        <div class="curtain curtain-right" aria-hidden="true"></div>
+      <div class="greeting-card">
+        <div class="card-corner">✦</div>
+        <div class="mini-label">UN MESSAGE RIEN QUE POUR TOI</div>
+        <div class="big-star">✧</div>
+        <h1>Joyeux Noël,<br><em id="recipientName">toi</em> !</h1>
+        <p class="wish">Que cette fête t’apporte de beaux sourires, des instants chaleureux et mille petites raisons d’espérer. Que la douceur de Noël illumine ton chemin aujourd’hui et tout au long de la nouvelle année.</p>
+        <div class="ornament">❄　✦　❄</div>
+        <p class="signature">Avec toute mon affection</p>
+        <button class="primary-button" id="makeAnother" type="button">Envoyer un vœu à mon tour <span>→</span></button>
+        <div class="card-corner bottom">✦</div>
+      </div>
+      </div>
+      <div class="share-panel">
+        <p>Cette carte t’a plu ? Fais passer la magie !</p>
+        <button class="primary-button" id="shareButton" type="button">Partager cette carte <span>↗</span></button>
+        <button class="text-button" id="copyButton" type="button">Copier le lien</button>
+        <p class="status" id="shareStatus" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>MAGIE DE NOËL</span><span>Que la joie se partage ✨</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

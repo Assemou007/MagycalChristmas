@@ -1,0 +1,10 @@
+{
+  "name": "Magie de Noël",
+  "short_name": "Magie de Noël",
+  "lang": "fr",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#170509",
+  "theme_color": "#170509",
+  "description": "Crée et partage une carte de Noël personnalisée, pleine de vœux et de magie."
+}

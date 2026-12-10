@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{--night:#0b211d;--green:#12382e;--gold:#e7c77c;--cream:#fff8e9;--muted:#d6d4c7}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--night)}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 50% 20%,#24513e 0%,#102d26 43%,#081914 100%);overflow-x:hidden;display:flex;flex-direction:column}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#e8d39b 0.7px,transparent .7px);background-size:34px 34px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.topbar{height:76px;padding:0 clamp(20px,6vw,90px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;position:relative;z-index:2}
+.brand{color:var(--cream);text-decoration:none;font-weight:700;letter-spacing:.04em}.brand-mark{color:var(--gold);font-size:23px;margin-right:8px}
+.sound-toggle{border:1px solid #e7c77c70;background:#ffffff08;color:var(--cream);padding:11px 15px;border-radius:30px;font:500 12px 'DM Sans';cursor:pointer;min-height:44px}
+.sound-toggle span:first-child{color:var(--gold);font-size:16px;margin-right:5px}
+main{width:100%;flex:1;display:grid;place-items:center;padding:45px 20px 55px;position:relative;z-index:1}
+.hero{width:min(760px,100%);text-align:center;position:relative}
+.eyebrow,.mini-label{font-size:10px;letter-spacing:.24em;color:var(--gold);font-weight:700}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,8vw,88px);line-height:.91;font-weight:500;letter-spacing:-.04em;margin:20px 0}
+h1 em{color:var(--gold);font-weight:500}
+.intro{max-width:480px;margin:22px auto 0;color:#e2e5d8;font-size:15px;line-height:1.7}
+.scene{height:185px;position:relative;max-width:450px;margin:8px auto -4px;display:flex;align-items:end;justify-content:center}
+.tree{font-size:118px;filter:drop-shadow(0 12px 16px #0008);position:relative;z-index:1;animation:sway 5s ease-in-out infinite;transform-origin:bottom}
+.tree-back{font-size:75px;position:absolute;left:18%;bottom:12px;opacity:.7;filter:blur(.3px)}
+.gift{position:absolute;bottom:0;font-size:43px;z-index:2;filter:drop-shadow(0 6px 8px #0008)}
+.gift-one{left:28%}.gift-two{right:25%;font-size:35px}
+.moon{position:absolute;right:24%;top:18px;width:35px;height:35px;border-radius:50%;background:var(--gold);box-shadow:0 0 35px #e7c77c99}
+.sparkle{position:absolute;color:var(--gold);font-size:24px;animation:twinkle 2s ease-in-out infinite}.sparkle-one{left:25%;top:35px}.sparkle-two{right:18%;top:80px;animation-delay:.8s}
+.create-card{max-width:610px;margin:5px auto 0;text-align:left;padding:25px;background:#ffffff0c;border:1px solid #e7c77c55;border-radius:18px;box-shadow:0 18px 60px #0003;backdrop-filter:blur(8px)}
+.create-card label{display:block;font-size:13px;margin-bottom:12px;color:#fff5df}
+.input-row{display:flex;gap:10px}
+input{min-width:0;flex:1;border:1px solid #ffffff30;border-radius:10px;background:#071a16a8;color:white;padding:0 15px;font:15px 'DM Sans';min-height:50px;outline:none}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e7c77c20}
+input::placeholder{color:#b7c0b5}
+.primary-button{border:0;border-radius:10px;background:linear-gradient(135deg,#f0d99d,#d5ad5d);color:#17271e;font:700 13px 'DM Sans';padding:0 19px;min-height:50px;cursor:pointer;box-shadow:0 6px 20px #0002;transition:transform .2s,filter .2s}
+.primary-button:hover{transform:translateY(-2px);filter:brightness(1.06)}.primary-button span{font-size:17px;margin-left:8px}
+.form-note{font-size:11px;color:#c8d0c3;margin:12px 0 0}
+.share-hint{margin-top:28px;color:#aebcaf;font-size:9px;letter-spacing:.22em}.share-hint span{color:#e5b86a}
+footer{position:relative;z-index:1;display:flex;justify-content:space-between;padding:20px clamp(20px,6vw,90px);border-top:1px solid #ffffff18;color:#9eac9f;font-size:9px;letter-spacing:.16em}
+.hidden{display:none!important}
+.greeting-view{width:min(590px,100%);text-align:center;animation:rise .8s ease both}
+.greeting-card{position:relative;padding:42px clamp(22px,6vw,60px) 38px;background:linear-gradient(145deg,#fff9eb,#f5e8ca);color:#17372b;border-radius:5px;box-shadow:0 25px 90px #0007;border:8px double #d8bd7d;overflow:hidden}
+.greeting-card:before,.greeting-card:after{content:"";position:absolute;width:150px;height:150px;border:1px solid #c7a85e66;border-radius:50%;top:-95px;left:-85px;box-shadow:0 0 0 12px #c7a85e12,0 0 0 25px #c7a85e0c}
+.greeting-card:after{left:auto;top:auto;right:-85px;bottom:-95px}
+.card-corner{position:absolute;top:15px;left:20px;color:#b08a42;font-size:22px}.card-corner.bottom{top:auto;left:auto;right:20px;bottom:15px}
+.greeting-card h1{font-size:clamp(49px,9vw,76px);margin:12px 0 20px;color:#174331}
+.greeting-card h1 em{color:#a77a2c;overflow-wrap:anywhere}
+.big-star{font-size:35px;color:#b38c45;margin:12px}
+.wish{max-width:420px;margin:0 auto;color:#4d5d4b;line-height:1.85;font-size:14px}
+.ornament{margin:25px;color:#b18b48;letter-spacing:.2em}
+.signature{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:#8b6b36;margin:0 0 25px}
+.share-panel{padding:20px 10px}.share-panel p{font-size:13px;color:#e5e6d8}
+.text-button{display:block;margin:12px auto 0;border:0;background:transparent;color:var(--gold);text-decoration:underline;font:500 12px 'DM Sans';padding:10px;cursor:pointer;min-height:44px}
+.status{min-height:18px!important;color:#e8d39b!important;font-size:11px!important}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.flake{position:absolute;top:-15px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translateY(110vh) translateX(25px) rotate(360deg)}}
+@keyframes twinkle{50%{opacity:.25;transform:scale(.7) rotate(25deg)}}
+@keyframes sway{50%{transform:rotate(2deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){.topbar{height:65px}.sound-toggle{font-size:10px;padding:9px 11px}.eyebrow{font-size:8px}.scene{height:155px}.tree{font-size:98px}.tree-back{font-size:65px}.create-card{padding:18px}.input-row{flex-direction:column}.input-row .primary-button{width:100%}main{padding-top:35px}footer{font-size:8px;letter-spacing:.08em}.greeting-card{padding-top:34px;padding-bottom:30px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* Version 2 : scène de Noël en profondeur, arrivée du Père Noël et rideaux */
+.scene{perspective:800px;transform-style:preserve-3d}
+.tree{transform:translateZ(35px);text-shadow:0 8px 0 #0b2b20,0 17px 22px #0008;filter:drop-shadow(0 16px 14px #0009)}
+.gift{transform:translateZ(65px);filter:drop-shadow(0 13px 8px #0008)}
+.santa-intro{min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;animation:rise .6s ease both}
+.santa-glow{position:absolute;width:260px;height:220px;border-radius:50%;background:radial-gradient(ellipse,#e7c77c55,transparent 70%);filter:blur(10px)}
+.santa-figure{position:relative;z-index:1;font-size:clamp(100px,20vw,155px);line-height:1;filter:drop-shadow(0 18px 20px #0009);animation:santaWave 1.1s ease-in-out infinite alternate;transform-origin:50% 90%}
+.santa-hat{position:absolute;top:-12px;left:50%;font-size:.58em;transform:translateX(-50%) rotate(-12deg);z-index:2}
+.santa-body{display:block;transform:translateZ(35px)}
+.santa-line{position:relative;z-index:1;color:#f7e7bf;font-family:'Cormorant Garamond',serif;font-size:clamp(23px,4vw,32px);margin:20px 0 8px}
+.intro-stars{color:var(--gold);letter-spacing:.3em;animation:twinkle 1.8s infinite}
+.stage{position:relative;perspective:1200px;isolation:isolate}
+.greeting-card{position:relative;z-index:1;transform:translateZ(0);box-shadow:0 35px 90px #0008,0 0 35px #e7c77c25;opacity:0}
+.curtain{position:absolute;z-index:3;top:-12px;bottom:-12px;width:52%;background:repeating-linear-gradient(90deg,#5b0714 0,#8d1023 13%,#b31c2c 21%,#710b1a 34%,#4b0612 47%);box-shadow:inset -12px 0 25px #25000988,0 12px 28px #0008;transform:scaleX(1);transition:transform 1.9s cubic-bezier(.72,0,.2,1);pointer-events:none}
+.curtain-left{left:-2px;transform-origin:left center;border-radius:12px 0 0 12px}
+.curtain-right{right:-2px;transform-origin:right center;border-radius:0 12px 12px 0;box-shadow:inset 12px 0 25px #25000988,0 12px 28px #0008}
+.stage.revealed .curtain-left{transform:perspective(800px) rotateY(-78deg) translateX(-90%)}
+.stage.revealed .curtain-right{transform:perspective(800px) rotateY(78deg) translateX(90%)}
+.stage.revealed .greeting-card{animation:cardReveal 1.1s .75s ease both}
+.greeting-view.show-card .santa-intro{animation:santaExit .65s ease forwards}
+@keyframes santaWave{from{transform:rotate(-4deg) translateY(0)}to{transform:rotate(5deg) translateY(-8px)}}
+@keyframes santaExit{to{opacity:0;transform:translateY(-25px);height:0;min-height:0;margin:0;overflow:hidden}}
+@keyframes cardReveal{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.curtain{transition:none}.stage.revealed .greeting-card{animation:none;opacity:1}.santa-figure{animation:none}}
+
+/* Version 3 — nouveau Père Noël illustré et véritable mise en scène théâtrale */
+.santa-intro{min-height:390px;margin:0 auto 18px;isolation:isolate;background:radial-gradient(ellipse at 50% 48%,#e7c77c1c 0%,transparent 58%)}
+.santa-intro:before{content:"";position:absolute;z-index:-1;width:min(440px,90vw);height:330px;bottom:0;border:2px solid #d8b96f55;border-bottom:0;border-radius:220px 220px 0 0;background:linear-gradient(180deg,#e9c87912,#120d0b00);box-shadow:inset 0 0 50px #e7c77c0d,0 0 55px #e7c77c12}
+.santa-glow{width:330px;height:290px;background:radial-gradient(ellipse,#ffdc8c65 0%,#f5c86c24 42%,transparent 72%);filter:blur(15px);animation:glowPulse 3s ease-in-out infinite}
+.santa-figure{width:clamp(190px,42vw,280px);height:300px;font-size:initial;display:grid;place-items:center;filter:drop-shadow(0 22px 24px #0009);animation:santaEntrance 1s cubic-bezier(.16,1,.3,1) both;transform-origin:50% 90%}
+.santa-svg{width:100%;height:100%;overflow:visible}
+.santa-arm-right{transform-box:view-box;transform-origin:218px 170px;animation:armWave .72s ease-in-out infinite alternate}
+.santa-line{font-size:clamp(24px,4vw,34px);text-shadow:0 3px 18px #e7c77c55;margin:8px 0 12px}
+.intro-stars{font-size:18px;text-shadow:0 0 16px #e7c77c}
+.stage{perspective:1500px;transform-style:preserve-3d;padding:12px 0;}
+.stage:before{content:"";position:absolute;inset:-12px -16px;z-index:0;border-radius:18px;background:linear-gradient(135deg,#e7c77c45,#8d102322 45%,#e7c77c35);box-shadow:0 0 55px #e7c77c16;pointer-events:none}
+.greeting-card{transform-style:preserve-3d;border:10px double #c9a65b;box-shadow:0 35px 90px #0009,0 0 0 2px #f8e5b5,0 0 45px #e7c77c28,inset 0 0 35px #c9a65b18}
+.greeting-card:before,.greeting-card:after{border-color:#b58b3f88;box-shadow:0 0 0 12px #c7a85e16,0 0 0 25px #c7a85e0c,0 0 0 38px #c7a85e08}
+.curtain{top:-18px;bottom:-18px;width:53%;background:repeating-linear-gradient(90deg,#410510 0%,#700b1b 7%,#a8172b 14%,#c12c3c 20%,#8b1021 27%,#520713 36%,#8f1021 44%,#b82032 51%);box-shadow:inset -18px 0 30px #250009aa,inset 8px 0 12px #ed65702b,0 20px 35px #0009;border:1px solid #e3bd754c;transform-style:preserve-3d;backface-visibility:hidden}
+.curtain:before{content:"";position:absolute;top:0;bottom:0;left:8%;width:8px;background:linear-gradient(90deg,#f5d58b,#9b6a2c,#f9dfa1);opacity:.8;box-shadow:0 0 14px #f1d18a66}
+.curtain:after{content:"✦  ✦  ✦";position:absolute;top:48%;left:14%;color:#e9c77c;font-size:14px;letter-spacing:14px;text-shadow:0 2px 8px #260009}
+.curtain-right{box-shadow:inset 18px 0 30px #250009aa,inset -8px 0 12px #ed65702b,0 20px 35px #0009}
+.curtain-right:before{left:auto;right:8%}.curtain-right:after{left:auto;right:12%}
+.stage.revealed .curtain-left{transform:perspective(900px) rotateY(-92deg) translateX(-105%) scaleX(.82)}
+.stage.revealed .curtain-right{transform:perspective(900px) rotateY(92deg) translateX(105%) scaleX(.82)}
+.stage.revealed .greeting-card{animation:cardReveal3 1.35s .55s cubic-bezier(.16,1,.3,1) both}
+@keyframes santaEntrance{from{opacity:0;transform:translateY(55px) scale(.78) rotate(-5deg)}to{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+@keyframes armWave{from{transform:rotate(-13deg)}to{transform:rotate(15deg)}}
+@keyframes glowPulse{50%{transform:scale(1.12);opacity:.72}}
+@keyframes cardReveal3{0%{opacity:0;transform:translateY(34px) rotateX(12deg) scale(.91)}65%{opacity:1;transform:translateY(-5px) rotateX(-2deg) scale(1.015)}100%{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
+@media(max-width:560px){.santa-intro{min-height:340px}.santa-figure{height:255px;width:210px}.santa-intro:before{height:280px}.stage{padding:8px 0}.curtain{top:-10px;bottom:-10px}}
+@media(prefers-reduced-motion:reduce){.santa-arm-right,.santa-figure,.santa-glow{animation:none}.stage.revealed .greeting-card{animation:none;opacity:1}}
