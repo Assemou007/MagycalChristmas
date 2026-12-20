@@ -60,8 +60,7 @@ export default function Home({ onCreate, autoFocus = false }) {
 
         <motion.h1
           variants={item}
-          className="mt-6 font-display text-[clamp(3.5rem,7.2vw,6.2rem)] font-medium leading-[0.88] tracking-[-0.035em] text-ivory-50"
-        >
+          className="mt-6 font-display text-[clamp(3.5rem,7.2vw,6.2rem)] font-medium leading-[0.88] tracking-[-0.035em] text-frost-50">
           Faites briller
           <br />
           <em className="font-medium italic text-gold-300">la magie de Noël</em>
@@ -69,7 +68,7 @@ export default function Home({ onCreate, autoFocus = false }) {
 
         <motion.p
           variants={item}
-          className="mx-auto mt-6 max-w-xl text-[0.95rem] leading-7 text-ivory-100/70 sm:text-base lg:mx-0"
+          className="mx-auto mt-6 max-w-xl text-[0.95rem] leading-7 text-frost-100/75 sm:text-base lg:mx-0"
         >
           Un prénom, un lien, et une carte de vœux digne d'un conte royal à
           offrir sur WhatsApp. Une attention qui brille, rien que pour eux.
@@ -106,7 +105,7 @@ export default function Home({ onCreate, autoFocus = false }) {
               <span aria-hidden="true">→</span>
             </button>
           </div>
-          <p className="mt-3 text-[0.68rem] leading-5 text-ivory-100/38">
+          <p className="mt-3 text-[0.68rem] leading-5 text-frost-100/65">
             Votre carte sera accessible grâce à un lien personnel. Aucune
             inscription, aucune donnée enregistrée.
           </p>
@@ -114,7 +113,7 @@ export default function Home({ onCreate, autoFocus = false }) {
 
         <motion.ul
           variants={item}
-          className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-royal text-[0.48rem] uppercase tracking-[0.22em] text-gold-100/42 lg:justify-start"
+          className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-royal text-[0.48rem] uppercase tracking-[0.22em] text-gold-100/55 lg:justify-start"
         >
           <li>✦ Lien personnel</li>
           <li>✦ Carte animée</li>
@@ -123,9 +122,9 @@ export default function Home({ onCreate, autoFocus = false }) {
 
         <motion.p
           variants={item}
-          className="mt-10 font-royal text-[0.45rem] uppercase tracking-[0.32em] text-ivory-100/25"
+          className="mt-10 font-royal text-[0.45rem] uppercase tracking-[0.32em] text-frost-100/55"
         >
-          Fait avec <span className="text-wine-500">♥</span> pour être partagé
+          Fait avec <span className="text-berry-400">♥</span> pour être partagé
         </motion.p>
       </motion.div>
 

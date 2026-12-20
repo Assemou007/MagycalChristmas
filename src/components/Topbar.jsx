@@ -12,7 +12,7 @@ export default function Topbar({ music }) {
           ✦
         </span>
         <span className="flex flex-col leading-none">
-          <span className="font-royal text-[0.7rem] font-semibold tracking-[0.2em] text-ivory-50 sm:text-[0.8rem]">
+          <span className="font-royal text-[0.7rem] font-semibold tracking-[0.2em] text-frost-50 sm:text-[0.8rem]">
             MAGIE DE NOËL
           </span>
           <span className="mt-1.5 hidden font-royal text-[0.42rem] tracking-[0.36em] text-gold-300/60 sm:block">

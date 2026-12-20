@@ -82,10 +82,10 @@ export default function SharePanel({ name, onMakeAnother }) {
         <span className="eyebrow__rule eyebrow__rule--right" aria-hidden="true" />
       </p>
 
-      <h2 className="mt-3 font-display text-3xl font-medium leading-tight text-ivory-50 sm:text-4xl">
+      <h2 className="mt-3 font-display text-3xl font-medium leading-tight text-frost-50 sm:text-4xl">
         Faites passer la magie
       </h2>
-      <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-ivory-100/55">
+      <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-frost-100/60">
         Envoyez cette attention à <span className="text-gold-200">{name}</span>{" "}
         sur WhatsApp, ou copiez le lien personnel pour l'offrir autrement.
       </p>
@@ -129,7 +129,7 @@ export default function SharePanel({ name, onMakeAnother }) {
         </button>
       </div>
 
-      <p className="mt-1 text-[0.6rem] leading-5 text-ivory-100/25">
+      <p className="mt-1 text-[0.6rem] leading-5 text-frost-100/50">
         Le prénom reste contenu dans le lien : aucune donnée n'est enregistrée
         sur un serveur.
       </p>

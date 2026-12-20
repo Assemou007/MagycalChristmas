@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import NoelTree from "./NoelTree.jsx";
+import StageSnow from "./StageSnow.jsx";
 
 function Gifts() {
   return (
@@ -126,6 +127,7 @@ export default function RoyalPreview({ name, reducedMotion }) {
 
             <NoelTree className="preview-tree" />
             <Gifts />
+            <StageSnow />
 
             <div className="preview-card" aria-hidden="true">
               <span className="preview-card__brand">Magie de Noël</span>

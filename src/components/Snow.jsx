@@ -18,16 +18,19 @@ export default function Snow() {
     if (reducedMotion) return [];
 
     const random = createRandom(20261225);
-    return Array.from({ length: 18 }, (_, index) => {
-      const golden = random() > 0.78;
+    return Array.from({ length: 26 }, (_, index) => {
+      const golden = random() > 0.8;
+      const depth = random();
+      const size = 2 + depth * 7;
       return {
         id: index,
-        char: random() > 0.45 ? "❄" : "·",
         left: `${random() * 100}%`,
-        duration: `${9 + random() * 14}s`,
-        delay: `${random() * -20}s`,
-        drift: `${(random() - 0.5) * 70}px`,
-        size: `${6 + random() * 10}px`,
+        duration: `${11 + (1 - depth) * 15}s`,
+        delay: `${random() * -26}s`,
+        sway: `${(random() - 0.5) * (30 + depth * 60)}px`,
+        size: `${size.toFixed(1)}px`,
+        blur: `${((1 - depth) * 1.6).toFixed(2)}px`,
+        opacity: 0.3 + depth * 0.42,
         golden,
       };
     });
@@ -40,18 +43,18 @@ export default function Snow() {
       {flakes.map((flake) => (
         <span
           key={flake.id}
-          className="flake"
+          className={`flake${flake.golden ? " flake--gold" : ""}`}
           style={{
             left: flake.left,
+            width: flake.size,
+            height: flake.size,
             animationDuration: flake.duration,
             animationDelay: flake.delay,
-            fontSize: flake.size,
-            "--drift": flake.drift,
-            color: flake.golden ? "rgba(232, 202, 127, 0.72)" : undefined,
+            "--sway": flake.sway,
+            "--flake-blur": flake.blur,
+            "--flake-opacity": flake.opacity,
           }}
-        >
-          {flake.char}
-        </span>
+        />
       ))}
     </div>
   );

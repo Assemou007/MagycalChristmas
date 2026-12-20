@@ -22,8 +22,8 @@ export default function Background() {
     <>
       <div className="ambient" aria-hidden="true">
         <div className="ambient__glow ambient__glow--gold" />
-        <div className="ambient__glow ambient__glow--wine" />
-        <div className="ambient__glow ambient__glow--deep" />
+        <div className="ambient__glow ambient__glow--aurora" />
+        <div className="ambient__glow ambient__glow--night" />
         <div className="bokeh bokeh--one" />
         <div className="bokeh bokeh--two" />
         <div className="bokeh bokeh--three" />

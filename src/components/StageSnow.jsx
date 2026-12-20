@@ -5,15 +5,20 @@ export default function StageSnow() {
   const reducedMotion = usePrefersReducedMotion();
   const flakes = useMemo(
     () =>
-      Array.from({ length: 12 }, (_, index) => ({
-        id: index,
-        left: `${(index / 12) * 100 + ((index * 37) % 9)}%`,
-        duration: `${10 + ((index * 53) % 12)}s`,
-        delay: `${-((index * 7) % 18)}s`,
-        drift: `${((index % 2 ? 1 : -1) * (14 + ((index * 11) % 26))).toFixed(0)}px`,
-        size: `${4 + ((index * 13) % 7)}px`,
-        char: index % 3 === 0 ? "·" : "❄",
-      })),
+      Array.from({ length: 16 }, (_, index) => {
+        const depth = (index % 5) / 4;
+        const size = 2 + depth * 5;
+        return {
+          id: index,
+          left: `${((index / 16) * 100 + ((index * 37) % 9)) % 100}%`,
+          duration: `${9 + ((index * 53) % 11)}s`,
+          delay: `${-((index * 7) % 19)}s`,
+          sway: `${((index % 2 ? 1 : -1) * (12 + ((index * 11) % 24))).toFixed(0)}px`,
+          size: `${size.toFixed(1)}px`,
+          blur: `${((1 - depth) * 1.1).toFixed(2)}px`,
+          opacity: (0.35 + depth * 0.55).toFixed(2),
+        };
+      }),
     [],
   );
 
@@ -27,14 +32,15 @@ export default function StageSnow() {
           className="stage-flake"
           style={{
             left: flake.left,
+            width: flake.size,
+            height: flake.size,
             animationDuration: flake.duration,
             animationDelay: flake.delay,
-            "--drift": flake.drift,
-            fontSize: flake.size,
+            "--sway": flake.sway,
+            "--flake-blur": flake.blur,
+            "--flake-opacity": flake.opacity,
           }}
-        >
-          {flake.char}
-        </span>
+        />
       ))}
     </div>
   );

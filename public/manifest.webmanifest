@@ -4,7 +4,7 @@
   "lang": "fr",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#170509",
-  "theme_color": "#170509",
+  "background_color": "#04091a",
+  "theme_color": "#04091a",
   "description": "Crée et partage une carte de Noël personnalisée, pleine de vœux et de magie."
 }
