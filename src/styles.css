@@ -7,7 +7,7 @@
   font-style: normal;
   font-weight: 500 600;
   font-display: swap;
-  src: url("../fonts/cinzel-latin.woff2") format("woff2");
+  src: url("./assets/fonts/cinzel-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
     U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
     U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -18,7 +18,7 @@
   font-style: normal;
   font-weight: 500 600;
   font-display: swap;
-  src: url("../fonts/cinzel-latin-ext.woff2") format("woff2");
+  src: url("./assets/fonts/cinzel-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
     U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
     U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
@@ -30,7 +30,7 @@
   font-style: normal;
   font-weight: 400 600;
   font-display: swap;
-  src: url("../fonts/cormorant-normal-latin.woff2") format("woff2");
+  src: url("./assets/fonts/cormorant-normal-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
     U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
     U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -41,7 +41,7 @@
   font-style: normal;
   font-weight: 400 600;
   font-display: swap;
-  src: url("../fonts/cormorant-normal-latin-ext.woff2") format("woff2");
+  src: url("./assets/fonts/cormorant-normal-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
     U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
     U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
@@ -53,7 +53,7 @@
   font-style: italic;
   font-weight: 500 600;
   font-display: swap;
-  src: url("../fonts/cormorant-italic-latin.woff2") format("woff2");
+  src: url("./assets/fonts/cormorant-italic-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
     U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
     U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -64,7 +64,7 @@
   font-style: italic;
   font-weight: 500 600;
   font-display: swap;
-  src: url("../fonts/cormorant-italic-latin-ext.woff2") format("woff2");
+  src: url("./assets/fonts/cormorant-italic-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
     U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
     U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
@@ -76,7 +76,7 @@
   font-style: normal;
   font-weight: 400 600;
   font-display: swap;
-  src: url("../fonts/dm-sans-latin.woff2") format("woff2");
+  src: url("./assets/fonts/dm-sans-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
     U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
     U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -87,7 +87,7 @@
   font-style: normal;
   font-weight: 400 600;
   font-display: swap;
-  src: url("../fonts/dm-sans-latin-ext.woff2") format("woff2");
+  src: url("./assets/fonts/dm-sans-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
     U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
     U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
@@ -340,6 +340,7 @@
   opacity: 0.65;
   animation: snowfall linear infinite;
   text-shadow: 0 0 10px rgba(255, 248, 233, 0.55);
+  will-change: transform;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1249,6 +1250,7 @@
   opacity: 0.7;
   animation: stageSnowfall linear infinite;
   text-shadow: 0 0 8px rgba(255, 250, 241, 0.55);
+  will-change: transform;
 }
 
 .card-layer {
@@ -1792,12 +1794,6 @@
   color: var(--color-gold-200);
 }
 
-.experience-footer {
-  position: relative;
-  z-index: 12;
-  padding-bottom: 2.5rem;
-}
-
 /* Partage ---------------------------------------------------------- */
 
 .share-panel {
@@ -1844,7 +1840,7 @@
 
 @keyframes snowfall {
   to {
-    transform: translateY(108vh) translateX(28px) rotate(360deg);
+    transform: translateY(108vh) translateX(var(--drift, 28px)) rotate(360deg);
   }
 }
 
@@ -1886,7 +1882,7 @@
 @keyframes stageSnowfall {
   to {
     top: 106%;
-    transform: translateX(22px) rotate(360deg);
+    transform: translateX(var(--drift, 22px)) rotate(360deg);
   }
 }
 

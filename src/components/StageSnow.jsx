@@ -7,11 +7,12 @@ export default function StageSnow() {
     () =>
       Array.from({ length: 12 }, (_, index) => ({
         id: index,
-        left: `${Math.random() * 100}%`,
-        duration: `${10 + Math.random() * 12}s`,
-        delay: `${Math.random() * -18}s`,
-        size: `${4 + Math.random() * 7}px`,
-        char: Math.random() > 0.55 ? "❄" : "·",
+        left: `${(index / 12) * 100 + ((index * 37) % 9)}%`,
+        duration: `${10 + ((index * 53) % 12)}s`,
+        delay: `${-((index * 7) % 18)}s`,
+        drift: `${((index % 2 ? 1 : -1) * (14 + ((index * 11) % 26))).toFixed(0)}px`,
+        size: `${4 + ((index * 13) % 7)}px`,
+        char: index % 3 === 0 ? "·" : "❄",
       })),
     [],
   );
@@ -28,6 +29,7 @@ export default function StageSnow() {
             left: flake.left,
             animationDuration: flake.duration,
             animationDelay: flake.delay,
+            "--drift": flake.drift,
             fontSize: flake.size,
           }}
         >

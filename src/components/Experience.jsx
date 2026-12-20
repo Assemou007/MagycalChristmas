@@ -213,6 +213,7 @@ export default function Experience({ name, onMakeAnother }) {
         );
 
       return () => {
+        timeline.kill();
         timelineRef.current = null;
       };
     },

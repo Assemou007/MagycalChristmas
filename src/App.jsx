@@ -7,9 +7,10 @@ import Home from "./components/Home.jsx";
 import Snow from "./components/Snow.jsx";
 import Topbar from "./components/Topbar.jsx";
 import { useMusic } from "./hooks/useMusic.js";
+import { usePrefersReducedMotion } from "./hooks/usePrefersReducedMotion.js";
 import { cleanName, makeCardLink, readNameFromUrl } from "./lib/card.js";
 
-const HOME_TITLE = "Magie de Noël — Une attention royale";
+const HOME_TITLE = "Magie de Noël — Une attention qui brille";
 
 export default function App() {
   const [currentName, setCurrentName] = useState(readNameFromUrl);
@@ -17,6 +18,8 @@ export default function App() {
     currentName ? "greeting" : "home",
   );
   const focusHomeRef = useRef(false);
+  const firstViewRef = useRef(true);
+  const reducedMotion = usePrefersReducedMotion();
   const music = useMusic();
 
   useEffect(() => {
@@ -27,8 +30,15 @@ export default function App() {
   }, [view, currentName]);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [view, currentName]);
+    if (firstViewRef.current) {
+      firstViewRef.current = false;
+      return;
+    }
+    window.scrollTo({
+      top: 0,
+      behavior: reducedMotion ? "auto" : "smooth",
+    });
+  }, [view, currentName, reducedMotion]);
 
   useEffect(() => {
     if (view === "home") focusHomeRef.current = false;

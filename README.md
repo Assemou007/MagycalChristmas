@@ -39,6 +39,7 @@ src/
   App.jsx               état de l'application et navigation par URL
   main.jsx              point d'entrée React
   styles.css            styles du site
+  assets/fonts/         polices locales
   components/           vues et éléments d'interface
   hooks/useMusic.js     musique synthétisée via la Web Audio API
   lib/card.js           nettoyage du prénom et création des liens
@@ -52,6 +53,6 @@ legacy/                 version statique d'origine (HTML/CSS/JS)
 
 - Le bouton de partage natif dépend du navigateur et de l'appareil. Si indisponible, « Copier le lien » reste proposé.
 - Le site n'enregistre pas les prénoms sur un serveur : le prénom est contenu dans le lien.
-- Les polices sont hébergées localement dans `public/fonts/`, avec des polices système en solution de repli. Aucun appel à un service externe n'est nécessaire au chargement.
+- Les polices sont hébergées localement dans `src/assets/fonts/`, avec des polices système en solution de repli. Aucun appel à un service externe n'est nécessaire au chargement.
 - Les particules dorées et la neige sont en CSS : pas de moteur 3D ni de boucle JavaScript permanente, pour rester fluide sur mobile.
 - La version statique d'origine est conservée dans `legacy/`.

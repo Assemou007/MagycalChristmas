@@ -95,12 +95,13 @@ function Gifts() {
 export default function RoyalPreview({ name, reducedMotion }) {
   return (
     <div className="preview-wrap">
-      <div className="preview-halo" aria-hidden="true" />
-
       <motion.div
-        animate={reducedMotion ? undefined : { y: [0, -8, 0] }}
+        animate={
+          reducedMotion ? undefined : { y: [0, -8, 0], rotate: [0, -0.6, 0] }
+        }
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
       >
+        <div className="preview-halo" aria-hidden="true" />
         <div
           className="royal-arch"
           role="img"
@@ -139,6 +140,7 @@ export default function RoyalPreview({ name, reducedMotion }) {
 
         <p className="preview-caption">Aperçu de votre carte</p>
       </motion.div>
+
     </div>
   );
 }

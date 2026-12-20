@@ -1,4 +1,4 @@
-const CACHE = "magie-noel-react-v2";
+const CACHE = "magie-noel-react-v3";
 const CORE_ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./favicon.svg"];
 
 self.addEventListener("install", (event) => {
