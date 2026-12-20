@@ -28,7 +28,7 @@ Le service worker n'est enregistré qu'après un build de production, afin de ne
 - Le site crée une URL contenant le prénom, par exemple `?pour=Alice`.
 - La personne qui ouvre ce lien voit sa carte personnalisée.
 - Elle peut partager la carte avec le partage natif du téléphone ou copier le lien.
-- La musique est une interprétation synthétisée et douce de l'air traditionnel de « We Wish You a Merry Christmas ». Elle démarre uniquement après un clic sur le bouton.
+- La musique utilise de vrais enregistrements libres de droits hébergés dans le projet : « We Wish You a Merry Christmas », « Deck the Halls » et « Carol of the Bells ». Elle démarre uniquement après un clic sur le bouton. Les petites flèches à côté du bouton permettent de changer de morceau.
 - À l'ouverture d'une carte personnalisée, la scène de Noël s'illumine : guirlande, couronne, boules, sapins enneigés, cadeaux et neige. La carte rouge et or s'ouvre ensuite en 3D pour révéler le prénom et les vœux.
 
 ## Structure
@@ -40,8 +40,9 @@ src/
   main.jsx              point d'entrée React
   styles.css            styles du site
   assets/fonts/         polices locales
+  assets/music/         enregistrements musicaux libres de droits
   components/           vues et éléments d'interface
-  hooks/useMusic.js     musique synthétisée via la Web Audio API
+  hooks/useMusic.js     lecture de la musique et choix des morceaux
   lib/card.js           nettoyage du prénom et création des liens
 public/
   manifest.webmanifest  manifeste PWA
@@ -56,3 +57,9 @@ legacy/                 version statique d'origine (HTML/CSS/JS)
 - Les polices sont hébergées localement dans `src/assets/fonts/`, avec des polices système en solution de repli. Aucun appel à un service externe n'est nécessaire au chargement.
 - Les particules dorées et la neige sont en CSS : pas de moteur 3D ni de boucle JavaScript permanente, pour rester fluide sur mobile.
 - La version statique d'origine est conservée dans `legacy/`.
+
+## Crédits musique
+
+- « We Wish You a Merry Christmas » : United States Marine Band (domaine public).
+- « Deck the Halls » : Christmas Carol Collection 2009 (domaine public).
+- « Carol of the Bells » : U.S. Air Force Heritage of America Band (œuvre du gouvernement américain, domaine public).

@@ -422,6 +422,57 @@
   color: var(--color-gold-200);
 }
 
+.music-dock-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+}
+
+.music-dock {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.music-arrow {
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(232, 202, 127, 0.34);
+  border-radius: 9999px;
+  background: rgba(7, 17, 39, 0.72);
+  color: var(--color-gold-200);
+  font-size: 1.05rem;
+  line-height: 1;
+  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease,
+    transform 0.2s ease;
+}
+
+.music-arrow:hover {
+  border-color: rgba(232, 202, 127, 0.7);
+  background: rgba(18, 40, 82, 0.6);
+  color: var(--color-gold-100);
+}
+
+.music-arrow:active {
+  transform: scale(0.92);
+}
+
+.music-dock__title {
+  max-width: 16rem;
+  overflow: hidden;
+  color: rgba(249, 239, 207, 0.62);
+  font-family: var(--font-royal);
+  font-size: 0.44rem;
+  letter-spacing: 0.16em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 .music-toggle__icon {
   color: var(--color-gold-300);
   font-size: 1rem;
@@ -1982,6 +2033,16 @@
   .bokeh--four,
   .gold-mote:nth-child(n + 9) {
     display: none;
+  }
+
+  .music-dock__title {
+    display: none;
+  }
+
+  .music-arrow {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.95rem;
   }
 
   .ambient__glow--aurora,

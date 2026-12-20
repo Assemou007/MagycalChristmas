@@ -21,35 +21,62 @@ export default function Topbar({ music }) {
         </span>
       </a>
 
-      <button
-        className="music-toggle"
-        id="soundToggle"
-        type="button"
-        aria-pressed={music.isPlaying}
-        aria-label={label}
-        title={label}
-        onClick={music.toggle}
-      >
-        <span className="music-toggle__icon" aria-hidden="true">
-          ♫
-        </span>
-        <span className="hidden sm:inline">
-          {music.isPlaying
-            ? "Couper la musique"
-            : music.isUnavailable
-              ? "Son indisponible"
-              : "Activer la musique"}
-        </span>
-        <span className="sm:hidden">Musique</span>
-        <span
-          className={`music-bars ${music.isPlaying ? "is-playing" : ""}`}
-          aria-hidden="true"
-        >
-          <span />
-          <span />
-          <span />
-        </span>
-      </button>
+      <div className="music-dock-wrap">
+        <div className="music-dock" role="group" aria-label="Musique de Noël">
+          <button
+            className="music-arrow"
+            type="button"
+            aria-label="Morceau précédent"
+            title="Morceau précédent"
+            onClick={music.previous}
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+
+          <button
+            className="music-toggle"
+            id="soundToggle"
+            type="button"
+            aria-pressed={music.isPlaying}
+            aria-label={`${label} — ${music.track.title}`}
+            title={`${music.track.title} — ${music.track.artist}`}
+            onClick={music.toggle}
+          >
+            <span className="music-toggle__icon" aria-hidden="true">
+              ♫
+            </span>
+            <span className="hidden sm:inline">
+              {music.isPlaying
+                ? "Couper la musique"
+                : music.isUnavailable
+                  ? "Son indisponible"
+                  : "Activer la musique"}
+            </span>
+            <span className="sm:hidden">Musique</span>
+            <span
+              className={`music-bars ${music.isPlaying ? "is-playing" : ""}`}
+              aria-hidden="true"
+            >
+              <span />
+              <span />
+              <span />
+            </span>
+          </button>
+
+          <button
+            className="music-arrow"
+            type="button"
+            aria-label="Morceau suivant"
+            title="Morceau suivant"
+            onClick={music.next}
+          >
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+        <p className="music-dock__title" aria-live="polite">
+          {music.track.title} · {music.trackIndex + 1}/{music.trackCount}
+        </p>
+      </div>
       <span className="topbar__line" aria-hidden="true" />
     </header>
   );
