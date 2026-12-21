@@ -28,7 +28,7 @@ Le service worker n'est enregistré qu'après un build de production, afin de ne
 - Le site crée une URL contenant le prénom, par exemple `?pour=Alice`.
 - La personne qui ouvre ce lien voit sa carte personnalisée.
 - Elle peut partager la carte avec le partage natif du téléphone ou copier le lien.
-- La musique utilise de vrais enregistrements libres de droits hébergés dans le projet : « We Wish You a Merry Christmas », « Deck the Halls » et « Carol of the Bells ». Elle démarre uniquement après un clic sur le bouton. Les petites flèches à côté du bouton permettent de changer de morceau.
+- La musique utilise de vrais enregistrements libres de droits hébergés dans le projet : « We Wish You a Merry Christmas », « Deck the Halls » et « Carol of the Bells ». Elle est activée par défaut : si le navigateur bloque le son au chargement, elle démarre à la première interaction (clic, touche ou toucher). Le bouton de la barre du haut permet de couper le son, et les petites flèches de changer de morceau.
 - À l'ouverture d'une carte personnalisée, la scène de Noël s'illumine : guirlande, couronne, boules, sapins enneigés, cadeaux et neige. La carte rouge et or s'ouvre ensuite en 3D pour révéler le prénom et les vœux.
 
 ## Structure

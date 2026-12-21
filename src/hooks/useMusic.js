@@ -33,21 +33,23 @@ const TARGET_VOLUME = 0.85;
 export function useMusic() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isUnavailable, setIsUnavailable] = useState(false);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [trackIndex, setTrackIndex] = useState(0);
   const audioRef = useRef(null);
   const frameRef = useRef(0);
   const tokenRef = useRef(0);
+  const attemptRef = useRef(0);
   const playingRef = useRef(false);
+  const userStoppedRef = useRef(false);
 
   const track = TRACKS[trackIndex];
 
-  // Crée l'élément audio une seule fois, sans le charger tant que
-  // l'utilisateur n'a pas cliqué.
+  // Crée l'élément audio une seule fois.
   const getAudio = useCallback(() => {
     if (audioRef.current) return audioRef.current;
 
     const audio = new Audio();
-    audio.preload = "none";
+    audio.preload = "auto";
     audio.loop = true;
     audio.volume = 0;
     audio.addEventListener("error", () => {
@@ -87,6 +89,7 @@ export function useMusic() {
 
   const stop = useCallback(async () => {
     const audio = audioRef.current;
+    userStoppedRef.current = true;
     playingRef.current = false;
     setIsPlaying(false);
     if (!audio) return;
@@ -101,6 +104,10 @@ export function useMusic() {
 
       if (!selected) return;
 
+      const attempt = attemptRef.current + 1;
+      attemptRef.current = attempt;
+      userStoppedRef.current = false;
+
       setIsUnavailable(false);
       if (audio.src !== new URL(selected.src, window.location.href).href) {
         audio.pause();
@@ -112,12 +119,20 @@ export function useMusic() {
       playingRef.current = true;
       try {
         await audio.play();
+        if (attempt !== attemptRef.current) return;
+        setAutoplayBlocked(false);
         setIsPlaying(true);
         await fadeTo(audio, TARGET_VOLUME, FADE_IN_MS);
-      } catch {
+      } catch (error) {
+        if (attempt !== attemptRef.current) return;
         playingRef.current = false;
         setIsPlaying(false);
-        setIsUnavailable(true);
+        if (error && error.name === "NotAllowedError") {
+          // Le navigateur bloque le son tant qu'il n'y a pas eu d'interaction.
+          setAutoplayBlocked(true);
+        } else {
+          setIsUnavailable(true);
+        }
       }
     },
     [fadeTo, getAudio],
@@ -137,10 +152,10 @@ export function useMusic() {
       const wasPlaying = playingRef.current;
       setTrackIndex(nextIndex);
 
-      if (wasPlaying) {
+      if (wasPlaying || !userStoppedRef.current) {
         play(nextIndex);
       } else {
-        // Simple préparation du morceau choisi, sans lecture automatique.
+        // L'utilisateur a coupé le son : on prépare juste le morceau choisi.
         const audio = audioRef.current;
         if (audio) {
           audio.pause();
@@ -156,10 +171,47 @@ export function useMusic() {
   const next = useCallback(() => changeTrack(1), [changeTrack]);
   const previous = useCallback(() => changeTrack(-1), [changeTrack]);
 
+  // Tentative de lecture automatique au chargement de la page.
+  useEffect(() => {
+    play(0);
+  }, [play]);
+
+  // Si le navigateur a bloqué la lecture automatique, on démarre la musique
+  // dès la première interaction de l'utilisateur (clic, touche, toucher).
+  useEffect(() => {
+    if (!autoplayBlocked) return undefined;
+
+    const startOnGesture = (event) => {
+      if (userStoppedRef.current) return;
+      if (
+        event.target instanceof Element &&
+        event.target.closest(".music-dock")
+      ) {
+        return;
+      }
+      play(trackIndex);
+    };
+
+    const events = ["pointerdown", "keydown", "touchstart"];
+    events.forEach((name) =>
+      window.addEventListener(name, startOnGesture, {
+        capture: true,
+        passive: true,
+      }),
+    );
+
+    return () => {
+      events.forEach((name) =>
+        window.removeEventListener(name, startOnGesture, { capture: true }),
+      );
+    };
+  }, [autoplayBlocked, play, trackIndex]);
+
   useEffect(() => {
     return () => {
       if (frameRef.current) cancelAnimationFrame(frameRef.current);
       tokenRef.current += 1;
+      attemptRef.current += 1;
       const audio = audioRef.current;
       if (audio) {
         audio.pause();
