@@ -54,7 +54,6 @@ const TARGET_VOLUME = 0.85;
 export function useMusic() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isUnavailable, setIsUnavailable] = useState(false);
-  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [trackIndex, setTrackIndex] = useState(0);
   const audioRef = useRef(null);
   const frameRef = useRef(0);
@@ -155,17 +154,14 @@ export function useMusic() {
       try {
         await audio.play();
         if (attempt !== attemptRef.current) return;
-        setAutoplayBlocked(false);
         setIsPlaying(true);
         await fadeTo(audio, TARGET_VOLUME, FADE_IN_MS);
       } catch (error) {
         if (attempt !== attemptRef.current) return;
         playingRef.current = false;
         setIsPlaying(false);
-        if (error && error.name === "NotAllowedError") {
-          // Le navigateur bloque le son tant qu'il n'y a pas eu d'interaction.
-          setAutoplayBlocked(true);
-        } else {
+        if (!error || error.name !== "NotAllowedError") {
+          // NotAllowedError est normal : le navigateur attend une interaction.
           setIsUnavailable(true);
         }
       }
@@ -230,11 +226,10 @@ export function useMusic() {
     };
   }, [play]);
 
-  // Si le navigateur a bloqué la lecture automatique, on démarre la musique
-  // dès la première interaction de l'utilisateur (clic, touche, toucher).
+  // Dès la première interaction de l'utilisateur (clic, touche, toucher),
+  // on lance la musique. C'est le seul moyen sur mobile quand le navigateur
+  // bloque la lecture automatique.
   useEffect(() => {
-    if (!autoplayBlocked) return undefined;
-
     const startOnGesture = (event) => {
       if (userStoppedRef.current || playingRef.current) return;
       if (
@@ -268,7 +263,7 @@ export function useMusic() {
         window.removeEventListener(name, startOnGesture, { capture: true }),
       );
     };
-  }, [autoplayBlocked, play, trackIndex]);
+  }, [play, trackIndex]);
 
   useEffect(() => {
     return () => {
