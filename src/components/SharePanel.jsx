@@ -34,7 +34,7 @@ function ShareOptionsIcon() {
   );
 }
 
-export default function SharePanel({ name, onMakeAnother }) {
+export default function SharePanel({ name }) {
   const [status, setStatus] = useState("");
   const [canNativeShare] = useState(
     () => typeof navigator !== "undefined" && typeof navigator.share === "function",
@@ -124,9 +124,6 @@ export default function SharePanel({ name, onMakeAnother }) {
             Autres options de partage
           </button>
         )}
-        <button className="link-soft" type="button" onClick={onMakeAnother}>
-          ✦ Créer une autre carte
-        </button>
       </div>
 
       <p className="mt-1 text-[0.6rem] leading-5 text-frost-100/50">
