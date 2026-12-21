@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { makeCardLink, makeWhatsAppLink } from "../lib/card.js";
+import { CARD_STYLES, downloadCardImage } from "../lib/cardImage.js";
 
 function WhatsAppIcon() {
   return (
@@ -36,6 +37,8 @@ function ShareOptionsIcon() {
 
 export default function SharePanel({ name }) {
   const [status, setStatus] = useState("");
+  const [imageStatus, setImageStatus] = useState("");
+  const [busyStyle, setBusyStyle] = useState("");
   const [canNativeShare] = useState(
     () => typeof navigator !== "undefined" && typeof navigator.share === "function",
   );
@@ -51,6 +54,22 @@ export default function SharePanel({ name }) {
       setStatus(
         "La copie automatique n'est pas disponible. Copiez l'adresse affichée dans la barre du navigateur.",
       );
+    }
+  };
+
+  const downloadImage = async (styleId, label) => {
+    if (busyStyle) return;
+    setBusyStyle(styleId);
+    setImageStatus("Création de l'image…");
+    try {
+      await downloadCardImage(name, styleId);
+      setImageStatus(`Image « ${label} » téléchargée (1080 × 1350).`);
+    } catch {
+      setImageStatus(
+        "Le téléchargement a échoué. Réessayez ou faites une capture d'écran.",
+      );
+    } finally {
+      setBusyStyle("");
     }
   };
 
@@ -112,6 +131,48 @@ export default function SharePanel({ name }) {
       <p className="status" role="status">
         {status}
       </p>
+
+      <section className="card-download" aria-labelledby="download-title">
+        <div className="card-download__rule" aria-hidden="true">
+          <span>✦</span>
+        </div>
+        <h3 id="download-title" className="card-download__title">
+          Télécharger la carte en image
+        </h3>
+        <p className="card-download__hint">
+          Choisissez un style. L'image portrait (1080 × 1350) se télécharge
+          directement sur votre appareil, prête à être envoyée.
+        </p>
+        <div className="style-grid">
+          {CARD_STYLES.map((style) => (
+            <button
+              key={style.id}
+              className="style-btn"
+              type="button"
+              onClick={() => downloadImage(style.id, style.label)}
+              disabled={Boolean(busyStyle)}
+              aria-label={`Télécharger la carte au style ${style.label}`}
+            >
+              <span
+                className={`style-btn__swatch style-btn__swatch--${style.id}`}
+                style={{ background: style.swatch }}
+                aria-hidden="true"
+              >
+                <span className="style-btn__star">✦</span>
+                <span className="style-btn__name">
+                  {name.length > 11 ? `${name.slice(0, 10)}…` : name}
+                </span>
+              </span>
+              <span className="style-btn__label">
+                {busyStyle === style.id ? "Création…" : style.label}
+              </span>
+            </button>
+          ))}
+        </div>
+        <p className="status status--image" role="status">
+          {imageStatus}
+        </p>
+      </section>
 
       <div className="flex flex-col items-center gap-1">
         {canNativeShare && (

@@ -1863,6 +1863,170 @@
   line-height: 1.5;
 }
 
+/* Téléchargement de la carte en image ------------------------------ */
+
+.card-download {
+  margin-top: 2.4rem;
+}
+
+.card-download__rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 0.9rem;
+  color: var(--color-gold-300);
+  font-size: 0.6rem;
+}
+
+.card-download__rule::before,
+.card-download__rule::after {
+  content: "";
+  width: min(4.5rem, 14vw);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(232, 202, 127, 0.4));
+}
+
+.card-download__rule::after {
+  transform: scaleX(-1);
+}
+
+.card-download__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--color-frost-50, #fffaf1);
+}
+
+.card-download__hint {
+  max-width: 32rem;
+  margin: 0.55rem auto 0;
+  font-size: 0.76rem;
+  line-height: 1.7;
+  color: rgba(226, 240, 255, 0.6);
+}
+
+.style-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  max-width: 34rem;
+  margin: 1.35rem auto 0;
+}
+
+.style-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.5rem 0.65rem;
+  border: 1px solid rgba(232, 202, 127, 0.22);
+  border-radius: 1rem;
+  background: rgba(7, 17, 39, 0.55);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.style-btn:hover:not(:disabled) {
+  border-color: rgba(232, 202, 127, 0.6);
+  background: rgba(11, 26, 56, 0.7);
+  transform: translateY(-2px);
+}
+
+.style-btn:focus-visible {
+  outline: 2px solid var(--color-aurora-300, #8fe3e0);
+  outline-offset: 3px;
+}
+
+.style-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.style-btn__swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid rgba(232, 202, 127, 0.45);
+  border-radius: 0.55rem;
+  padding: 0.4rem;
+}
+
+.style-btn__star {
+  font-size: 0.6rem;
+}
+
+.style-btn__name {
+  max-width: 100%;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(0.82rem, 2.2vw, 1.05rem);
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.style-btn__swatch--royale {
+  color: #fffaf1;
+}
+
+.style-btn__swatch--royale .style-btn__star {
+  color: #e8ca7f;
+}
+
+.style-btn__swatch--ivoire {
+  color: #12233f;
+}
+
+.style-btn__swatch--ivoire .style-btn__star {
+  color: #a81b2d;
+}
+
+.style-btn__swatch--aurore {
+  color: #ffffff;
+}
+
+.style-btn__swatch--aurore .style-btn__star {
+  color: #8fe3e0;
+}
+
+.style-btn__swatch--ecarlate {
+  color: #fff6e6;
+}
+
+.style-btn__swatch--ecarlate .style-btn__star {
+  color: #f0d391;
+}
+
+.style-btn__label {
+  color: var(--color-gold-200, #f0d391);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.status--image {
+  margin-top: 0.7rem;
+}
+
+@media (min-width: 640px) {
+  .style-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 38rem;
+  }
+}
+
 /* Bouton flottant « Créer une autre carte » ----------------------- */
 
 .fab-make {
