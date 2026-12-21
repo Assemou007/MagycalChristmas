@@ -220,7 +220,6 @@
 .ambient__glow {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(52px);
   opacity: 0.5;
 }
 
@@ -231,7 +230,6 @@
   height: 42vw;
   transform: translateX(-50%);
   background: radial-gradient(ellipse, rgba(232, 202, 127, 0.28), transparent 68%);
-  animation: glowPulse 9s ease-in-out infinite;
 }
 
 .ambient__glow--aurora {
@@ -240,7 +238,6 @@
   width: 44vw;
   height: 44vw;
   background: radial-gradient(circle, rgba(46, 159, 168, 0.34), transparent 68%);
-  animation: driftSlow 16s ease-in-out infinite alternate;
 }
 
 .ambient__glow--night {
@@ -249,16 +246,13 @@
   width: 46vw;
   height: 40vw;
   background: radial-gradient(circle, rgba(36, 74, 138, 0.45), transparent 70%);
-  animation: driftSlow 20s ease-in-out infinite alternate-reverse;
 }
 
 .bokeh {
   position: absolute;
   border-radius: 9999px;
   background: radial-gradient(circle, rgba(232, 202, 127, 0.5), rgba(232, 202, 127, 0.08) 48%, transparent 70%);
-  filter: blur(2px);
   opacity: 0.26;
-  animation: bokehFloat 14s ease-in-out infinite;
 }
 
 .bokeh--one {
@@ -276,33 +270,6 @@
   animation-delay: -6s;
 }
 
-.bokeh--three {
-  bottom: 18%;
-  left: 16%;
-  width: 40px;
-  height: 40px;
-  animation-delay: -9s;
-}
-
-.bokeh--four {
-  right: 24%;
-  bottom: 12%;
-  width: 90px;
-  height: 90px;
-  opacity: 0.16;
-  animation-delay: -4s;
-}
-
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
-}
-
 .gold-dust {
   position: fixed;
   inset: 0;
@@ -315,7 +282,6 @@
   position: absolute;
   border-radius: 9999px;
   background: radial-gradient(circle, #fffaf1 0%, #e8ca7f 52%, rgba(195, 142, 56, 0) 72%);
-  box-shadow: 0 0 8px rgba(232, 202, 127, 0.5);
   animation: moteFloat 14s ease-in-out infinite;
 }
 
@@ -342,8 +308,7 @@
   top: 0;
   border-radius: 9999px;
   background: radial-gradient(circle at 35% 32%, #ffffff 0%, rgba(226, 240, 255, 0.92) 42%, rgba(185, 214, 242, 0.18) 72%, transparent 78%);
-  box-shadow: 0 0 6px rgba(214, 235, 255, 0.4), 0 0 14px rgba(143, 227, 224, 0.14);
-  filter: blur(var(--flake-blur, 0px));
+  box-shadow: 0 0 4px rgba(214, 235, 255, 0.32);
   opacity: var(--flake-opacity, 0.6);
   animation: snowfall linear infinite;
   will-change: transform;
@@ -351,7 +316,7 @@
 
 .flake--gold {
   background: radial-gradient(circle at 35% 32%, #fffaf1 0%, rgba(242, 224, 168, 0.92) 42%, rgba(232, 202, 127, 0.2) 72%, transparent 78%);
-  box-shadow: 0 0 8px rgba(232, 202, 127, 0.55), 0 0 16px rgba(217, 173, 88, 0.22);
+  box-shadow: 0 0 5px rgba(232, 202, 127, 0.45);
 }
 
 /* ------------------------------------------------------------------ */
@@ -367,9 +332,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1.15rem clamp(1.1rem, 4vw, 2.5rem);
-  background: linear-gradient(180deg, rgba(4, 9, 26, 0.86), rgba(4, 9, 26, 0.42));
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: linear-gradient(180deg, rgba(4, 9, 26, 0.96), rgba(4, 9, 26, 0.78));
 }
 
 .topbar__line {
@@ -638,10 +601,8 @@
   gap: 0.45rem;
   border: 1px solid rgba(232, 202, 127, 0.34);
   border-radius: 9999px;
-  background: rgba(6, 14, 32, 0.78);
+  background: rgba(6, 14, 32, 0.92);
   padding: 0.4rem;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 24px 55px rgba(2, 8, 24, 0.45);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
@@ -687,7 +648,6 @@
   inset: 12% -12% -8%;
   border-radius: 9999px;
   background: radial-gradient(ellipse, rgba(87, 199, 201, 0.2), rgba(207, 162, 85, 0.12) 40%, transparent 70%);
-  filter: blur(26px);
   pointer-events: none;
 }
 
@@ -779,8 +739,6 @@
   position: absolute;
   border-radius: 9999px;
   background: radial-gradient(circle, rgba(249, 239, 207, 0.65), rgba(232, 202, 127, 0.12) 50%, transparent 72%);
-  filter: blur(1px);
-  animation: bokehFloat 11s ease-in-out infinite;
 }
 
 .preview-bokeh--a {
@@ -1316,11 +1274,10 @@
   top: -8%;
   border-radius: 9999px;
   background: radial-gradient(circle at 35% 32%, #ffffff 0%, rgba(226, 240, 255, 0.9) 45%, rgba(185, 214, 242, 0.15) 72%, transparent 78%);
-  box-shadow: 0 0 6px rgba(214, 235, 255, 0.5);
-  filter: blur(var(--flake-blur, 0px));
+  box-shadow: 0 0 4px rgba(214, 235, 255, 0.4);
   opacity: var(--flake-opacity, 0.7);
   animation: stageSnowfall linear infinite;
-  will-change: top, transform;
+  will-change: transform;
 }
 
 .card-layer {
@@ -2041,34 +1998,6 @@
   }
 }
 
-@keyframes glowPulse {
-  50% {
-    opacity: 0.72;
-    transform: translateX(-50%) scale(1.08);
-  }
-}
-
-@keyframes driftSlow {
-  from {
-    transform: translate3d(-2%, -1%, 0) scale(1);
-  }
-  to {
-    transform: translate3d(3%, 2%, 0) scale(1.06);
-  }
-}
-
-@keyframes bokehFloat {
-  0%,
-  100% {
-    transform: translateY(0) scale(1);
-    opacity: 0.2;
-  }
-  50% {
-    transform: translateY(-18px) scale(1.12);
-    opacity: 0.34;
-  }
-}
-
 @keyframes equalize {
   0%,
   100% {
@@ -2088,10 +2017,7 @@
     inset: 8px;
   }
 
-  .grain-overlay,
-  .bokeh--three,
-  .bokeh--four,
-  .gold-mote:nth-child(n + 9) {
+  .gold-mote:nth-child(n + 7) {
     display: none;
   }
 
@@ -2103,11 +2029,6 @@
     width: 2rem;
     height: 2rem;
     font-size: 0.95rem;
-  }
-
-  .ambient__glow--aurora,
-  .ambient__glow--night {
-    animation: none;
   }
 
   .bokeh--one {

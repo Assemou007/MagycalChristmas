@@ -26,11 +26,9 @@ export default function Background() {
         <div className="ambient__glow ambient__glow--night" />
         <div className="bokeh bokeh--one" />
         <div className="bokeh bokeh--two" />
-        <div className="bokeh bokeh--three" />
-        <div className="bokeh bokeh--four" />
       </div>
       <div className="gold-dust" aria-hidden="true">
-        {MOTES.map((mote, index) => (
+        {MOTES.slice(0, 8).map((mote, index) => (
           <span
             key={`${mote.left}-${mote.top}-${index}`}
             className="gold-mote"
@@ -46,7 +44,6 @@ export default function Background() {
           />
         ))}
       </div>
-      <div className="grain-overlay" aria-hidden="true" />
     </>
   );
 }

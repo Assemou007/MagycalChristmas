@@ -75,6 +75,8 @@ export function useMusic() {
     const audio = new Audio();
     audio.preload = "auto";
     audio.loop = false;
+    audio.playsInline = true;
+    audio.setAttribute("playsinline", "");
     audio.volume = 0;
     audio.addEventListener("error", () => {
       setIsUnavailable(true);
@@ -214,7 +216,7 @@ export function useMusic() {
     if (!autoplayBlocked) return undefined;
 
     const startOnGesture = (event) => {
-      if (userStoppedRef.current) return;
+      if (userStoppedRef.current || playingRef.current) return;
       if (
         event.target instanceof Element &&
         event.target.closest(".music-dock")
@@ -224,7 +226,16 @@ export function useMusic() {
       play(trackIndex);
     };
 
-    const events = ["pointerdown", "keydown", "touchstart"];
+    // touchend et click sont nécessaires sur iOS : Safari ne compte pas
+    // touchstart comme une interaction autorisant le son.
+    const events = [
+      "pointerdown",
+      "pointerup",
+      "keydown",
+      "touchstart",
+      "touchend",
+      "click",
+    ];
     events.forEach((name) =>
       window.addEventListener(name, startOnGesture, {
         capture: true,

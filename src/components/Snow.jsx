@@ -18,7 +18,7 @@ export default function Snow() {
     if (reducedMotion) return [];
 
     const random = createRandom(20261225);
-    return Array.from({ length: 26 }, (_, index) => {
+    return Array.from({ length: 14 }, (_, index) => {
       const golden = random() > 0.8;
       const depth = random();
       const size = 2 + depth * 7;
@@ -29,7 +29,6 @@ export default function Snow() {
         delay: `${random() * -26}s`,
         sway: `${(random() - 0.5) * (30 + depth * 60)}px`,
         size: `${size.toFixed(1)}px`,
-        blur: `${((1 - depth) * 1.6).toFixed(2)}px`,
         opacity: 0.3 + depth * 0.42,
         golden,
       };
@@ -51,7 +50,6 @@ export default function Snow() {
             animationDuration: flake.duration,
             animationDelay: flake.delay,
             "--sway": flake.sway,
-            "--flake-blur": flake.blur,
             "--flake-opacity": flake.opacity,
           }}
         />
