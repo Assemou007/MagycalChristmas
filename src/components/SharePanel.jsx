@@ -1,6 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { makeCardLink, makeWhatsAppLink } from "../lib/card.js";
-import { CARD_STYLES, downloadCardImage } from "../lib/cardImage.js";
+import {
+  CARD_STYLES,
+  downloadCardImage,
+  ensureFonts,
+  renderCardCanvas,
+} from "../lib/cardImage.js";
 
 function WhatsAppIcon() {
   return (
@@ -35,16 +40,38 @@ function ShareOptionsIcon() {
   );
 }
 
-export default function SharePanel({ name }) {
+export default function SharePanel({ name, styleId, onSelectStyle }) {
   const [status, setStatus] = useState("");
   const [imageStatus, setImageStatus] = useState("");
-  const [busyStyle, setBusyStyle] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [thumbs, setThumbs] = useState({});
   const [canNativeShare] = useState(
     () => typeof navigator !== "undefined" && typeof navigator.share === "function",
   );
 
   const link = makeCardLink(name);
   const whatsappLink = makeWhatsAppLink(name);
+  const selectedStyle =
+    CARD_STYLES.find((item) => item.id === styleId) ?? CARD_STYLES[0];
+
+  // Aperçus fidèles : la carte complète, rendue dans chaque style.
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      await ensureFonts();
+      if (cancelled) return;
+      const next = {};
+      CARD_STYLES.forEach((style) => {
+        next[style.id] = renderCardCanvas(name, style.id, 0.3).toDataURL(
+          "image/png",
+        );
+      });
+      if (!cancelled) setThumbs(next);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [name]);
 
   const copyLink = async () => {
     try {
@@ -57,19 +84,21 @@ export default function SharePanel({ name }) {
     }
   };
 
-  const downloadImage = async (styleId, label) => {
-    if (busyStyle) return;
-    setBusyStyle(styleId);
+  const downloadSelected = async () => {
+    if (busy) return;
+    setBusy(true);
     setImageStatus("Création de l'image…");
     try {
-      await downloadCardImage(name, styleId);
-      setImageStatus(`Image « ${label} » téléchargée (1080 × 1350).`);
+      await downloadCardImage(name, selectedStyle.id);
+      setImageStatus(
+        `Image « ${selectedStyle.label} » téléchargée (1080 × 1350).`,
+      );
     } catch {
       setImageStatus(
         "Le téléchargement a échoué. Réessayez ou faites une capture d'écran.",
       );
     } finally {
-      setBusyStyle("");
+      setBusy(false);
     }
   };
 
@@ -140,35 +169,64 @@ export default function SharePanel({ name }) {
           Télécharger la carte en image
         </h3>
         <p className="card-download__hint">
-          Choisissez un style. L'image portrait (1080 × 1350) se télécharge
-          directement sur votre appareil, prête à être envoyée.
+          Choisissez un style : la carte se met à jour. Téléchargez ensuite
+          l'image portrait (1080 × 1350), prête à être envoyée.
         </p>
-        <div className="style-grid">
-          {CARD_STYLES.map((style) => (
-            <button
-              key={style.id}
-              className="style-btn"
-              type="button"
-              onClick={() => downloadImage(style.id, style.label)}
-              disabled={Boolean(busyStyle)}
-              aria-label={`Télécharger la carte au style ${style.label}`}
-            >
-              <span
-                className={`style-btn__swatch style-btn__swatch--${style.id}`}
-                style={{ background: style.swatch }}
-                aria-hidden="true"
+        <div
+          className="style-grid"
+          role="group"
+          aria-label="Choisir le style de la carte"
+        >
+          {CARD_STYLES.map((style) => {
+            const selected = style.id === selectedStyle.id;
+            return (
+              <button
+                key={style.id}
+                className={`style-btn${selected ? " is-selected" : ""}`}
+                type="button"
+                onClick={() => {
+                  onSelectStyle(style.id);
+                  if (imageStatus) setImageStatus("");
+                }}
+                aria-pressed={selected}
+                aria-label={`Style ${style.label}`}
               >
-                <span className="style-btn__star">✦</span>
-                <span className="style-btn__name">
-                  {name.length > 11 ? `${name.slice(0, 10)}…` : name}
+                <span
+                  className={`style-btn__swatch style-btn__swatch--${style.id}`}
+                  style={{ background: style.swatch }}
+                  aria-hidden="true"
+                >
+                  {thumbs[style.id] && (
+                    <img
+                      className="style-btn__thumb"
+                      src={thumbs[style.id]}
+                      alt=""
+                    />
+                  )}
+                  {!thumbs[style.id] && (
+                    <>
+                      <span className="style-btn__star">✦</span>
+                      <span className="style-btn__name">
+                        {name.length > 11 ? `${name.slice(0, 10)}…` : name}
+                      </span>
+                    </>
+                  )}
                 </span>
-              </span>
-              <span className="style-btn__label">
-                {busyStyle === style.id ? "Création…" : style.label}
-              </span>
-            </button>
-          ))}
+                <span className="style-btn__label">{style.label}</span>
+              </button>
+            );
+          })}
         </div>
+        <button
+          className="btn-gold card-download__action"
+          type="button"
+          onClick={downloadSelected}
+          disabled={busy}
+        >
+          {busy
+            ? "Création de l'image…"
+            : `Télécharger « ${selectedStyle.label} »`}
+        </button>
         <p className="status status--image" role="status">
           {imageStatus}
         </p>

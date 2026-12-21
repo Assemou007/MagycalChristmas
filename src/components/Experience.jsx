@@ -22,6 +22,7 @@ export default function Experience({ name, onMakeAnother }) {
   const timelineRef = useRef(null);
   const [opened, setOpened] = useState(false);
   const [settled, setSettled] = useState(false);
+  const [cardStyle, setCardStyle] = useState("ivoire");
   const reducedMotion = usePrefersReducedMotion();
   const cardOpen = opened || settled || reducedMotion;
 
@@ -298,6 +299,7 @@ export default function Experience({ name, onMakeAnother }) {
             <div className="card-layer">
               <RoyalCard
                 name={name}
+                styleId={cardStyle}
                 reducedMotion={reducedMotion}
                 opened={cardOpen}
                 cardRef={cardRef}
@@ -319,7 +321,11 @@ export default function Experience({ name, onMakeAnother }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            <SharePanel name={name} />
+            <SharePanel
+              name={name}
+              styleId={cardStyle}
+              onSelectStyle={setCardStyle}
+            />
           </motion.div>
         )}
       </AnimatePresence>

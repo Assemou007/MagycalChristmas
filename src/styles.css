@@ -1299,6 +1299,106 @@
   z-index: 10;
   width: min(100%, 34rem);
   transform-style: preserve-3d;
+  --rc-border: rgba(158, 109, 40, 0.7);
+  --rc-paper:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.85), transparent 52%),
+    radial-gradient(ellipse at 50% 100%, rgba(87, 199, 201, 0.12), transparent 62%),
+    repeating-linear-gradient(0deg, rgba(26, 55, 107, 0.025) 0 1px, transparent 1px 4px),
+    linear-gradient(145deg, #f9fcff 0%, #eef5ff 55%, #e2eefc 100%);
+  --rc-color: #1c3254;
+  --rc-frame: rgba(158, 109, 40, 0.4);
+  --rc-frame-soft: rgba(195, 142, 56, 0.16);
+  --rc-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.8),
+    inset 0 0 70px rgba(195, 142, 56, 0.08),
+    0 34px 80px rgba(0, 0, 0, 0.58);
+  --rc-corner: rgba(169, 118, 47, 0.55);
+  --rc-corner-line: rgba(169, 118, 47, 0.5);
+  --rc-accent: #a9762f;
+  --rc-gold: #8c6424;
+  --rc-text: #3a5173;
+  --rc-soft: #4d6488;
+  --rc-divider: #b18b48;
+  --rc-fine: #4f6488;
+  --rc-divider-line: rgba(158, 109, 40, 0.55);
+  --rc-monogram-glow: rgba(195, 142, 56, 0.12);
+}
+
+/* Styles de carte : la carte à l'écran change avec le style choisi. */
+
+.royal-card--royale {
+  --rc-border: rgba(232, 202, 127, 0.55);
+  --rc-paper:
+    radial-gradient(ellipse at 30% 8%, rgba(214, 235, 255, 0.22), transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(46, 159, 168, 0.28), transparent 70%),
+    linear-gradient(135deg, #12315c 0%, #081a35 42%, #1d4377 72%, #0a2044 100%);
+  --rc-color: #f9efcf;
+  --rc-frame: rgba(232, 202, 127, 0.4);
+  --rc-frame-soft: rgba(232, 202, 127, 0.16);
+  --rc-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+    inset 0 0 70px rgba(0, 0, 0, 0.35),
+    0 34px 80px rgba(0, 0, 0, 0.58);
+  --rc-corner: rgba(232, 202, 127, 0.6);
+  --rc-corner-line: rgba(232, 202, 127, 0.5);
+  --rc-accent: #e8ca7f;
+  --rc-gold: #f9efcf;
+  --rc-text: rgba(226, 240, 255, 0.9);
+  --rc-soft: rgba(214, 228, 247, 0.82);
+  --rc-divider: #e8ca7f;
+  --rc-fine: rgba(226, 240, 255, 0.55);
+  --rc-divider-line: rgba(232, 202, 127, 0.55);
+  --rc-monogram-glow: rgba(232, 202, 127, 0.14);
+}
+
+.royal-card--aurore {
+  --rc-border: rgba(143, 227, 224, 0.55);
+  --rc-paper:
+    radial-gradient(ellipse at 20% 0%, rgba(167, 139, 250, 0.22), transparent 55%),
+    radial-gradient(ellipse at 80% 100%, rgba(143, 227, 224, 0.22), transparent 62%),
+    linear-gradient(155deg, #063038 0%, #0f5a63 45%, #102a5c 100%);
+  --rc-color: #e6fbfa;
+  --rc-frame: rgba(143, 227, 224, 0.35);
+  --rc-frame-soft: rgba(230, 251, 250, 0.14);
+  --rc-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 0 70px rgba(0, 0, 0, 0.3),
+    0 34px 80px rgba(0, 0, 0, 0.58);
+  --rc-corner: rgba(200, 246, 244, 0.6);
+  --rc-corner-line: rgba(200, 246, 244, 0.5);
+  --rc-accent: #8fe3e0;
+  --rc-gold: #f5deb0;
+  --rc-text: rgba(226, 248, 248, 0.92);
+  --rc-soft: rgba(208, 242, 242, 0.84);
+  --rc-divider: #8fe3e0;
+  --rc-fine: rgba(210, 240, 242, 0.6);
+  --rc-divider-line: rgba(143, 227, 224, 0.55);
+  --rc-monogram-glow: rgba(143, 227, 224, 0.16);
+}
+
+.royal-card--ecarlate {
+  --rc-border: rgba(240, 196, 120, 0.55);
+  --rc-paper:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 214, 170, 0.18), transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(122, 18, 36, 0.5), transparent 65%),
+    linear-gradient(155deg, #4a0d19 0%, #7a1224 52%, #16040a 100%);
+  --rc-color: #fff6e6;
+  --rc-frame: rgba(240, 211, 145, 0.38);
+  --rc-frame-soft: rgba(240, 211, 145, 0.14);
+  --rc-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 0 70px rgba(0, 0, 0, 0.32),
+    0 34px 80px rgba(0, 0, 0, 0.58);
+  --rc-corner: rgba(249, 228, 184, 0.6);
+  --rc-corner-line: rgba(249, 228, 184, 0.5);
+  --rc-accent: #f0d391;
+  --rc-gold: #f9e4b8;
+  --rc-text: rgba(255, 236, 214, 0.92);
+  --rc-soft: rgba(255, 226, 200, 0.84);
+  --rc-divider: #f0d391;
+  --rc-fine: rgba(255, 226, 200, 0.58);
+  --rc-divider-line: rgba(240, 211, 145, 0.55);
+  --rc-monogram-glow: rgba(240, 211, 145, 0.14);
 }
 
 .royal-card__inner {
@@ -1309,16 +1409,15 @@
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
-  border: 1px solid rgba(158, 109, 40, 0.7);
+  border: 1px solid var(--rc-border);
   border-radius: 0.7rem;
   padding: clamp(2rem, 4.5vw, 3.1rem);
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.85), transparent 52%),
-    radial-gradient(ellipse at 50% 100%, rgba(87, 199, 201, 0.12), transparent 62%),
-    repeating-linear-gradient(0deg, rgba(26, 55, 107, 0.025) 0 1px, transparent 1px 4px),
-    linear-gradient(145deg, #f9fcff 0%, #eef5ff 55%, #e2eefc 100%);
-  color: #1c3254;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 0 70px rgba(195, 142, 56, 0.08), 0 34px 80px rgba(0, 0, 0, 0.58);
+  background: var(--rc-paper);
+  color: var(--rc-color);
+  box-shadow: var(--rc-shadow);
+  transition:
+    color 0.35s ease,
+    border-color 0.35s ease;
 }
 
 .royal-card__inner::before {
@@ -1326,7 +1425,7 @@
   position: absolute;
   inset: 12px;
   z-index: 0;
-  border: 1px solid rgba(158, 109, 40, 0.4);
+  border: 1px solid var(--rc-frame);
   border-radius: 0.35rem;
   pointer-events: none;
 }
@@ -1336,7 +1435,7 @@
   position: absolute;
   inset: 18px;
   z-index: 0;
-  border: 1px solid rgba(195, 142, 56, 0.16);
+  border: 1px solid var(--rc-frame-soft);
   border-radius: 0.2rem;
   pointer-events: none;
 }
@@ -1355,7 +1454,7 @@
   z-index: 2;
   width: 1.5rem;
   height: 1.5rem;
-  color: rgba(169, 118, 47, 0.55);
+  color: var(--rc-corner);
   font-size: 0.62rem;
   line-height: 1;
 }
@@ -1365,8 +1464,8 @@
   position: absolute;
   width: 0.9rem;
   height: 0.9rem;
-  border-top: 1px solid rgba(169, 118, 47, 0.5);
-  border-left: 1px solid rgba(169, 118, 47, 0.5);
+  border-top: 1px solid var(--rc-corner-line);
+  border-left: 1px solid var(--rc-corner-line);
 }
 
 .ink-corner > span {
@@ -1403,16 +1502,16 @@
   width: 2.7rem;
   height: 2.7rem;
   place-items: center;
-  border: 1px solid rgba(158, 109, 40, 0.5);
+  border: 1px solid var(--rc-frame);
   border-radius: 9999px;
-  color: #a9762f;
+  color: var(--rc-accent);
   font-size: 0.85rem;
-  box-shadow: inset 0 0 16px rgba(195, 142, 56, 0.12);
+  box-shadow: inset 0 0 16px var(--rc-monogram-glow);
 }
 
 .card-noel {
   margin-top: 1rem;
-  color: #a9762f;
+  color: var(--rc-accent);
   font-family: var(--font-display);
   font-size: clamp(2rem, 4.2vw, 2.8rem);
   font-style: italic;
@@ -1423,7 +1522,7 @@
 
 .card-kicker {
   margin-top: 0.45rem;
-  color: #8a6424;
+  color: var(--rc-gold);
   font-family: var(--font-royal);
   font-size: 0.52rem;
   letter-spacing: 0.34em;
@@ -1432,7 +1531,7 @@
 
 .card-name {
   margin: 0.4rem 0 1.1rem;
-  color: #8c6424;
+  color: var(--rc-gold);
   font-family: var(--font-display);
   font-size: clamp(3rem, 7.6vw, 5rem);
   font-style: italic;
@@ -1449,7 +1548,7 @@
   gap: 0.8rem;
   width: min(13rem, 70%);
   margin-bottom: 1.35rem;
-  color: #b18b48;
+  color: var(--rc-divider);
   font-size: 0.6rem;
 }
 
@@ -1458,7 +1557,7 @@
   content: "";
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(158, 109, 40, 0.55));
+  background: linear-gradient(90deg, transparent, var(--rc-divider-line));
 }
 
 .card-divider::after {
@@ -1467,7 +1566,7 @@
 
 .card-message {
   max-width: 26rem;
-  color: #3a5173;
+  color: var(--rc-text);
   font-family: var(--font-display);
   font-size: clamp(1.05rem, 2vw, 1.25rem);
   line-height: 1.68;
@@ -1479,7 +1578,7 @@
   margin-top: 1.05rem;
   gap: 0.45rem;
   padding: 0;
-  color: #4d6488;
+  color: var(--rc-soft);
   font-family: var(--font-display);
   font-size: clamp(0.9rem, 1.6vw, 1rem);
   line-height: 1.5;
@@ -1496,13 +1595,13 @@
 .card-wishes li::before {
   content: "✦";
   flex-shrink: 0;
-  color: #b18b48;
+  color: var(--rc-divider);
   font-size: 0.55rem;
 }
 
 .card-signature {
   margin-top: 1.35rem;
-  color: #8c6424;
+  color: var(--rc-gold);
   font-family: var(--font-display);
   font-size: 1.1rem;
   font-style: italic;
@@ -1510,7 +1609,7 @@
 
 .card-fineprint {
   margin-top: 1.4rem;
-  color: #4f6488;
+  color: var(--rc-fine);
   font-family: var(--font-royal);
   font-size: 0.45rem;
   letter-spacing: 0.34em;
@@ -1937,6 +2036,14 @@
   transform: translateY(-2px);
 }
 
+.style-btn.is-selected {
+  border-color: var(--color-gold-200, #f0d391);
+  background: rgba(24, 48, 92, 0.78);
+  box-shadow:
+    0 0 0 1px rgba(232, 202, 127, 0.45),
+    0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
 .style-btn:focus-visible {
   outline: 2px solid var(--color-aurora-300, #8fe3e0);
   outline-offset: 3px;
@@ -1948,6 +2055,7 @@
 }
 
 .style-btn__swatch {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1959,6 +2067,25 @@
   border: 1px solid rgba(232, 202, 127, 0.45);
   border-radius: 0.55rem;
   padding: 0.4rem;
+}
+
+.style-btn__thumb {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-download__action {
+  max-width: 24rem;
+  margin-top: 1.2rem;
+}
+
+.card-download__action:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 
 .style-btn__star {

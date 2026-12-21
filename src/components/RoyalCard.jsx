@@ -1,3 +1,5 @@
+import { CARD_CONTENT } from "../lib/cardContent.js";
+
 const SPARKLES = [
   { left: "3%", top: "14%", char: "✦", size: "0.85rem" },
   { left: "12%", top: "4%", char: "✧", size: "0.6rem" },
@@ -17,6 +19,7 @@ const SPARKLES = [
 
 export default function RoyalCard({
   name,
+  styleId = "ivoire",
   reducedMotion,
   opened,
   cardRef,
@@ -24,12 +27,14 @@ export default function RoyalCard({
   coverRightRef,
   plaqueRef,
 }) {
+  const C = CARD_CONTENT;
+
   return (
     <article
       ref={cardRef}
-      className={`royal-card${opened ? " is-open" : ""}${
-        reducedMotion ? " is-static-open" : ""
-      }`}
+      className={`royal-card royal-card--${styleId}${
+        opened ? " is-open" : ""
+      }${reducedMotion ? " is-static-open" : ""}`}
       aria-label={`Carte de vœux de Noël pour ${name}`}
     >
       <div className="royal-card__inner">
@@ -38,10 +43,10 @@ export default function RoyalCard({
             ✦
           </div>
           <p data-reveal className="card-noel">
-            Joyeux Noël
+            {C.noel}
           </p>
           <p data-reveal className="card-kicker">
-            pour
+            {C.kicker}
           </p>
           <h2 data-reveal className="card-name">
             {name}
@@ -50,32 +55,17 @@ export default function RoyalCard({
             <span>✦</span>
           </div>
           <p data-reveal className="card-message">
-            Joyeux Noël ! Que cette fête remplisse ta vie de bonheur, de paix et
-            de merveilleux souvenirs.
+            {C.message}
           </p>
           <ul data-reveal className="card-wishes">
-            <li>
-              Que chaque jour de la nouvelle année t'apporte joie, santé et
-              tendresse.
-            </li>
-            <li>
-              Que la magie de Noël illumine ton cœur et ceux que tu aimes.
-            </li>
-            <li>
-              Que mille petits bonheurs fleurissent sur ton chemin, aujourd'hui
-              et pour longtemps.
-            </li>
-            <li>
-              Que la paix habite ton foyer et que la lumière guide tes pas.
-            </li>
-            <li>
-              Que la nouvelle année t'offre réussite, amour et de grandes joies.
-            </li>
+            {C.wishes.map((wish) => (
+              <li key={wish}>{wish}</li>
+            ))}
           </ul>
           <p data-reveal className="card-signature">
-            Avec toute mon affection
+            {C.signature}
           </p>
-          <p className="card-fineprint">Magie de Noël · Noël 2026</p>
+          <p className="card-fineprint">{C.fineprint}</p>
         </div>
 
         <span className="ink-corner ink-corner--tl" aria-hidden="true">
@@ -125,10 +115,10 @@ export default function RoyalCard({
       </div>
 
       <div ref={plaqueRef} className="cover-overlay" aria-hidden="true">
-        <p className="cover-brand">Magie de Noël</p>
+        <p className="cover-brand">{C.brand}</p>
         <div className="cover-cartouche">
-          <p className="cover-kicker">Joyeux Noël</p>
-          <p className="cover-for">pour</p>
+          <p className="cover-kicker">{C.noel}</p>
+          <p className="cover-for">{C.kicker}</p>
           <p className="cover-name">{name}</p>
           <span className="wax-seal">✦</span>
         </div>

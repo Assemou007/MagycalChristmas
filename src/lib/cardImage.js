@@ -1,4 +1,6 @@
 // Génère une image PNG de la carte de vœux, sans serveur ni service externe.
+import { CARD_CONTENT } from "./cardContent.js";
+
 const W = 1080;
 const H = 1350;
 
@@ -11,7 +13,7 @@ export const CARD_STYLES = [
   {
     id: "ivoire",
     label: "Or et ivoire",
-    swatch: "linear-gradient(155deg, #fff8ea 0%, #f0e2c4 55%, #d9c193 100%)",
+    swatch: "linear-gradient(155deg, #f9fcff 0%, #eef5ff 55%, #e2eefc 100%)",
   },
   {
     id: "aurore",
@@ -33,27 +35,31 @@ const PALETTES = {
     frameAlpha: 0.9,
     star: "rgba(226, 240, 255, 0.75)",
     starAccent: "#e8ca7f",
-    brand: "rgba(232, 202, 127, 0.85)",
+    monogram: "rgba(232, 202, 127, 0.7)",
     kicker: "#e8ca7f",
-    name: "#fffaf1",
-    body: "rgba(226, 240, 255, 0.88)",
-    signature: "rgba(249, 239, 207, 0.82)",
-    footer: "rgba(226, 240, 255, 0.5)",
+    name: "#f9efcf",
+    body: "rgba(226, 240, 255, 0.9)",
+    wish: "rgba(214, 228, 247, 0.82)",
+    signature: "#e8ca7f",
+    footer: "rgba(226, 240, 255, 0.55)",
+    divider: "rgba(232, 202, 127, 0.6)",
     arch: true,
   },
   ivoire: {
-    bg: ["#fffaf0", "#f6ead3", "#e9d8b6"],
-    glow: "rgba(255, 255, 255, 0.85)",
+    bg: ["#f9fcff", "#eef5ff", "#e2eefc"],
+    glow: "rgba(255, 255, 255, 0.9)",
     frame: ["#c59a4a", "#8a6126", "#d9b46a"],
-    frameAlpha: 1,
-    star: "rgba(185, 137, 63, 0.55)",
-    starAccent: "#a81b2d",
-    brand: "#8a6126",
-    kicker: "#a81b2d",
-    name: "#12233f",
-    body: "#3d4b63",
-    signature: "#8a6126",
-    footer: "rgba(61, 75, 99, 0.55)",
+    frameAlpha: 0.9,
+    star: "rgba(169, 118, 47, 0.35)",
+    starAccent: "#b18b48",
+    monogram: "rgba(158, 109, 40, 0.55)",
+    kicker: "#a9762f",
+    name: "#8c6424",
+    body: "#3a5173",
+    wish: "#4d6488",
+    signature: "#8c6424",
+    footer: "#4f6488",
+    divider: "rgba(158, 109, 40, 0.55)",
     arch: false,
   },
   aurore: {
@@ -63,12 +69,14 @@ const PALETTES = {
     frameAlpha: 0.85,
     star: "rgba(230, 251, 250, 0.7)",
     starAccent: "#f5deb0",
-    brand: "rgba(200, 246, 244, 0.85)",
+    monogram: "rgba(200, 246, 244, 0.7)",
     kicker: "#8fe3e0",
     name: "#ffffff",
-    body: "rgba(226, 248, 248, 0.9)",
-    signature: "rgba(214, 246, 244, 0.85)",
-    footer: "rgba(210, 240, 242, 0.55)",
+    body: "rgba(226, 248, 248, 0.92)",
+    wish: "rgba(208, 242, 242, 0.84)",
+    signature: "#f5deb0",
+    footer: "rgba(210, 240, 242, 0.6)",
+    divider: "rgba(143, 227, 224, 0.6)",
     aurora: true,
   },
   ecarlate: {
@@ -78,12 +86,14 @@ const PALETTES = {
     frameAlpha: 0.9,
     star: "rgba(255, 232, 205, 0.65)",
     starAccent: "#f0d391",
-    brand: "rgba(240, 211, 145, 0.85)",
+    monogram: "rgba(249, 228, 184, 0.7)",
     kicker: "#f0d391",
     name: "#fff6e6",
-    body: "rgba(255, 236, 214, 0.9)",
-    signature: "rgba(249, 228, 184, 0.85)",
-    footer: "rgba(255, 226, 200, 0.5)",
+    body: "rgba(255, 236, 214, 0.92)",
+    wish: "rgba(255, 226, 200, 0.84)",
+    signature: "#f9e4b8",
+    footer: "rgba(255, 226, 200, 0.58)",
+    divider: "rgba(240, 211, 145, 0.6)",
     arch: true,
   },
 };
@@ -171,13 +181,14 @@ function wrap(ctx, text, maxWidth) {
   return lines;
 }
 
-async function ensureFonts() {
+export async function ensureFonts() {
   if (!document.fonts || !document.fonts.load) return;
   try {
     await Promise.all([
       document.fonts.load('500 100px "Cormorant Garamond"'),
       document.fonts.load('600 100px "Cormorant Garamond"'),
       document.fonts.load('italic 500 100px "Cormorant Garamond"'),
+      document.fonts.load('italic 600 100px "Cormorant Garamond"'),
       document.fonts.load('500 24px "Cinzel"'),
       document.fonts.load('500 30px "DM Sans"'),
     ]);
@@ -262,14 +273,16 @@ function paintFrame(ctx, palette, styleId) {
   ctx.save();
   ctx.globalAlpha = palette.frameAlpha;
   ctx.strokeStyle = stroke;
-  ctx.lineWidth = 4;
   if (styleId === "ivoire") {
-    roundRect(ctx, 46, 46, W - 92, H - 92, 30);
+    ctx.lineWidth = 3;
+    roundRect(ctx, 40, 40, W - 80, H - 80, 26);
     ctx.stroke();
     ctx.lineWidth = 1.5;
-    roundRect(ctx, 70, 70, W - 140, H - 140, 20);
+    ctx.globalAlpha = palette.frameAlpha * 0.55;
+    roundRect(ctx, 60, 60, W - 120, H - 120, 18);
     ctx.stroke();
   } else if (styleId === "aurore") {
+    ctx.lineWidth = 4;
     roundRect(ctx, 50, 50, W - 100, H - 100, 46);
     ctx.stroke();
     ctx.lineWidth = 1.5;
@@ -277,6 +290,7 @@ function paintFrame(ctx, palette, styleId) {
     roundRect(ctx, 76, 76, W - 152, H - 152, 32);
     ctx.stroke();
   } else {
+    ctx.lineWidth = 4;
     archPath(ctx, 54);
     ctx.stroke();
     ctx.lineWidth = 1.5;
@@ -286,97 +300,158 @@ function paintFrame(ctx, palette, styleId) {
   }
   ctx.restore();
 
-  // Étoiles aux coins.
+  // Coins encrés : équerre fine et étoile, comme sur la carte à l'écran.
   const corners = [
-    [112, 112],
-    [W - 112, 112],
-    [112, H - 112],
-    [W - 112, H - 112],
+    { x: 90, y: 90, sx: 1, sy: 1 },
+    { x: W - 90, y: 90, sx: -1, sy: 1 },
+    { x: 90, y: H - 90, sx: 1, sy: -1 },
+    { x: W - 90, y: H - 90, sx: -1, sy: -1 },
   ];
-  corners.forEach(([x, y]) => star4(ctx, x, y, 18, palette.starAccent));
-
-  if (styleId === "ivoire") {
-    // Petits flocons rouges et or aux angles, esprit carte papier.
-    star4(ctx, W / 2, 116, 16, palette.starAccent);
-    star4(ctx, W / 2, H - 116, 16, palette.starAccent);
-  }
+  corners.forEach(({ x, y, sx, sy }) => {
+    ctx.save();
+    ctx.strokeStyle = palette.monogram;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(x + sx * 34, y);
+    ctx.lineTo(x, y);
+    ctx.lineTo(x, y + sy * 34);
+    ctx.stroke();
+    ctx.restore();
+    star4(ctx, x + sx * 17, y + sy * 17, 9, palette.starAccent);
+  });
 }
 
 function paintText(ctx, palette, name) {
+  const C = CARD_CONTENT;
   ctx.textBaseline = "alphabetic";
 
-  // Marque
-  ctx.font = '600 24px "Cinzel", Georgia, serif';
-  ctx.fillStyle = palette.brand;
-  tracked(ctx, "MAGIE DE NOËL", W / 2, 178, 9);
-
-  // Ornement
-  star4(ctx, W / 2, 232, 13, palette.starAccent);
+  // Médaillon
+  ctx.save();
+  ctx.strokeStyle = palette.monogram;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(W / 2, 116, 38, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+  star4(ctx, W / 2, 116, 15, palette.starAccent);
 
   // Joyeux Noël
   ctx.textAlign = "center";
-  ctx.font = 'italic 500 112px "Cormorant Garamond", Georgia, serif';
+  ctx.font = 'italic 600 84px "Cormorant Garamond", Georgia, serif';
   ctx.fillStyle = palette.kicker;
-  ctx.fillText("Joyeux Noël", W / 2, 374);
+  ctx.fillText(C.noel, W / 2, 250);
 
   // pour
-  ctx.font = '500 26px "DM Sans", Arial, sans-serif';
+  ctx.font = '500 24px "DM Sans", Arial, sans-serif';
   ctx.fillStyle = palette.signature;
-  tracked(ctx, "POUR", W / 2, 438, 6);
+  tracked(ctx, C.kicker.toUpperCase(), W / 2, 300, 7);
 
   // Prénom, ajusté pour tenir sur une ligne.
-  let nameSize = 148;
+  const nameMax = W - 240;
+  let nameSize = 126;
   do {
-    ctx.font = `600 ${nameSize}px "Cormorant Garamond", Georgia, serif`;
-    if (ctx.measureText(name).width <= W - 260) break;
+    ctx.font = `italic 500 ${nameSize}px "Cormorant Garamond", Georgia, serif`;
+    if (ctx.measureText(name).width <= nameMax) break;
     nameSize -= 6;
-  } while (nameSize > 62);
+  } while (nameSize > 56);
+  ctx.textAlign = "center";
   ctx.fillStyle = palette.name;
-  ctx.fillText(name, W / 2, 588);
+  ctx.fillText(name, W / 2, 428, nameMax);
 
   // Séparateur
-  const dividerY = 654;
+  const dividerY = 478;
   ctx.save();
-  ctx.strokeStyle = palette.frame[2];
-  ctx.globalAlpha = 0.65;
+  ctx.strokeStyle = palette.divider;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(W / 2 - 170, dividerY);
-  ctx.lineTo(W / 2 - 30, dividerY);
-  ctx.moveTo(W / 2 + 30, dividerY);
+  ctx.lineTo(W / 2 - 32, dividerY);
+  ctx.moveTo(W / 2 + 32, dividerY);
   ctx.lineTo(W / 2 + 170, dividerY);
   ctx.stroke();
   ctx.restore();
   star4(ctx, W / 2, dividerY, 14, palette.starAccent);
 
+  // Message, vœux et signature : mesurés puis répartis entre le séparateur et le pied.
+  const bodyFont = '500 40px "Cormorant Garamond", Georgia, serif';
+  const wishFont = '500 31px "Cormorant Garamond", Georgia, serif';
+  const bodyLineH = 54;
+  const wishLineH = 42;
+  const wishGap = 10;
+  const bodyMax = W - 220;
+  const wishMax = W - 250;
+
+  ctx.font = bodyFont;
+  const bodyLines = wrap(ctx, C.message, bodyMax);
+  ctx.font = wishFont;
+  const wishBlocks = C.wishes.map((wish) => wrap(ctx, wish, wishMax));
+
+  const bodyH = bodyLines.length * bodyLineH;
+  const wishesH =
+    wishBlocks.reduce((sum, lines) => sum + lines.length * wishLineH, 0) +
+    wishGap * (wishBlocks.length - 1);
+  const sigGapTop = 44;
+  const sigH = 52;
+  const totalH = bodyH + 26 + wishesH + sigGapTop + sigH;
+
+  const zoneTop = dividerY + 48;
+  const zoneBottom = H - 196;
+  let y = zoneTop + Math.max(0, (zoneBottom - zoneTop - totalH) / 2);
+
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "center";
+
   // Message
-  const message =
-    "Que cette fête remplisse ta vie de bonheur, de paix et de merveilleux souvenirs.";
-  ctx.font = '500 48px "Cormorant Garamond", Georgia, serif';
+  ctx.font = bodyFont;
   ctx.fillStyle = palette.body;
-  const lines = wrap(ctx, message, W - 300);
-  lines.forEach((line, index) => {
-    ctx.fillText(line, W / 2, 764 + index * 62);
+  bodyLines.forEach((line) => {
+    ctx.fillText(line, W / 2, y + bodyLineH / 2);
+    y += bodyLineH;
   });
+  y += 26;
+
+  // Vœux
+  ctx.font = wishFont;
+  ctx.fillStyle = palette.wish;
+  wishBlocks.forEach((lines, index) => {
+    lines.forEach((line, lineIndex) => {
+      ctx.fillText(line, W / 2, y + wishLineH / 2);
+      if (lineIndex === 0) {
+        const lineWidth = ctx.measureText(line).width;
+        star4(
+          ctx,
+          W / 2 - lineWidth / 2 - 22,
+          y + wishLineH / 2,
+          9,
+          palette.starAccent,
+        );
+      }
+      y += wishLineH;
+    });
+    if (index < wishBlocks.length - 1) y += wishGap;
+  });
+  y += sigGapTop;
 
   // Signature
   ctx.font = 'italic 500 42px "Cormorant Garamond", Georgia, serif';
   ctx.fillStyle = palette.signature;
-  ctx.fillText("Avec toute mon affection", W / 2, 1012);
+  ctx.fillText(C.signature, W / 2, y + sigH / 2);
+  ctx.textBaseline = "alphabetic";
 
   // Pied de carte
-  ctx.font = '500 23px "DM Sans", Arial, sans-serif';
+  ctx.font = '500 21px "DM Sans", Arial, sans-serif';
   ctx.fillStyle = palette.footer;
-  tracked(ctx, "NOËL 2026", W / 2, H - 122, 7);
+  tracked(ctx, C.fineprint.toUpperCase(), W / 2, H - 104, 6);
 }
 
-export function renderCardCanvas(name, styleId) {
+export function renderCardCanvas(name, styleId, scale = 1) {
   const style = CARD_STYLES.find((item) => item.id === styleId) ?? CARD_STYLES[0];
   const palette = PALETTES[style.id];
   const canvas = document.createElement("canvas");
-  canvas.width = W;
-  canvas.height = H;
+  canvas.width = Math.round(W * scale);
+  canvas.height = Math.round(H * scale);
   const ctx = canvas.getContext("2d");
+  if (scale !== 1) ctx.scale(scale, scale);
   paintBackground(ctx, palette, 20261225 + style.id.length * 97);
   paintFrame(ctx, palette, style.id);
   paintText(ctx, palette, name);
