@@ -73,7 +73,9 @@ export function useMusic() {
     if (audioRef.current) return audioRef.current;
 
     const audio = new Audio();
-    audio.preload = "auto";
+    // Le MP3 ne se télécharge pas en même temps que le reste de la page :
+    // play() le charge dès que le site est prêt.
+    audio.preload = "none";
     audio.loop = false;
     audio.playsInline = true;
     audio.setAttribute("playsinline", "");
@@ -205,9 +207,27 @@ export function useMusic() {
   const next = useCallback(() => changeTrack(1), [changeTrack]);
   const previous = useCallback(() => changeTrack(-1), [changeTrack]);
 
-  // Tentative de lecture automatique au chargement de la page.
+  // Lecture automatique dès que la page est chargée, sans retarder son affichage.
   useEffect(() => {
-    play(0);
+    let timer = 0;
+    let idle = 0;
+    const start = () => {
+      if ("requestIdleCallback" in window) {
+        idle = window.requestIdleCallback(() => play(0), { timeout: 1200 });
+      } else {
+        timer = window.setTimeout(() => play(0), 300);
+      }
+    };
+    if (document.readyState === "complete") {
+      start();
+    } else {
+      window.addEventListener("load", start, { once: true });
+    }
+    return () => {
+      window.removeEventListener("load", start);
+      if (idle) window.cancelIdleCallback(idle);
+      window.clearTimeout(timer);
+    };
   }, [play]);
 
   // Si le navigateur a bloqué la lecture automatique, on démarre la musique

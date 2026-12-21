@@ -1,7 +1,5 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
 import CandyCane from "./CandyCane.jsx";
 import FairyLights from "./FairyLights.jsx";
 import HangingOrnaments from "./HangingOrnaments.jsx";
@@ -27,12 +25,18 @@ export default function Experience({ name, onMakeAnother }) {
   const reducedMotion = usePrefersReducedMotion();
   const cardOpen = opened || settled || reducedMotion;
 
-  useGSAP(
-    () => {
-      if (reducedMotion) {
-        setOpened(true);
-        return undefined;
-      }
+  // GSAP n'est chargé que sur la page carte, jamais sur l'accueil.
+  useEffect(() => {
+    if (reducedMotion) {
+      setOpened(true);
+      return undefined;
+    }
+
+    let cancelled = false;
+    let context = null;
+
+    import("gsap").then(({ default: gsap }) => {
+      if (cancelled) return;
 
       const scope = scopeRef.current;
       const theatre = theatreRef.current;
@@ -51,9 +55,10 @@ export default function Experience({ name, onMakeAnother }) {
         !coverRight ||
         !plaque
       ) {
-        return undefined;
+        return;
       }
 
+      context = gsap.context(() => {
       const revealItems = gsap.utils.toArray("[data-reveal]", scope);
       const sparkleItems = gsap.utils.toArray(".card-sparkle", scope);
       const bulbs = gsap.utils.toArray(".fairy-lights__bulb", scope);
@@ -212,13 +217,15 @@ export default function Experience({ name, onMakeAnother }) {
           "-=0.2",
         );
 
-      return () => {
-        timeline.kill();
-        timelineRef.current = null;
-      };
-    },
-    { scope: scopeRef, dependencies: [reducedMotion] },
-  );
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      if (context) context.revert();
+      timelineRef.current = null;
+    };
+  }, [reducedMotion]);
 
   const skipIntro = () => {
     if (timelineRef.current) timelineRef.current.progress(1);
