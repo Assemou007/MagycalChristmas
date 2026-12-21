@@ -1,7 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import weWish from "../assets/music/we-wish-you-a-merry-christmas.mp3";
+import jingleBells from "../assets/music/jingle-bells.mp3";
+import joyToTheWorld from "../assets/music/joy-to-the-world.mp3";
 import deckTheHalls from "../assets/music/deck-the-halls.mp3";
 import carolOfTheBells from "../assets/music/carol-of-the-bells.mp3";
+import silentNight from "../assets/music/silent-night.mp3";
 
 // Enregistrements libres de droits (domaine public / U.S. Government works),
 // hébergés localement dans le projet : aucun appel à un service externe.
@@ -11,6 +14,18 @@ export const TRACKS = [
     title: "We Wish You a Merry Christmas",
     artist: "United States Marine Band",
     src: weWish,
+  },
+  {
+    id: "jingle-bells",
+    title: "Jingle Bells",
+    artist: "U.S. Air Force Band of Mid-America",
+    src: jingleBells,
+  },
+  {
+    id: "joy-to-the-world",
+    title: "Joy to the World",
+    artist: "U.S. Air Force Band of Mid-America",
+    src: joyToTheWorld,
   },
   {
     id: "deck-the-halls",
@@ -23,6 +38,12 @@ export const TRACKS = [
     title: "Carol of the Bells",
     artist: "U.S. Air Force Heritage of America Band",
     src: carolOfTheBells,
+  },
+  {
+    id: "silent-night",
+    title: "Silent Night",
+    artist: "U.S. Air Force Band (Singing Sergeants)",
+    src: silentNight,
   },
 ];
 
@@ -41,8 +62,11 @@ export function useMusic() {
   const attemptRef = useRef(0);
   const playingRef = useRef(false);
   const userStoppedRef = useRef(false);
+  const trackIndexRef = useRef(0);
+  const playRef = useRef(null);
 
   const track = TRACKS[trackIndex];
+  trackIndexRef.current = trackIndex;
 
   // Crée l'élément audio une seule fois.
   const getAudio = useCallback(() => {
@@ -50,12 +74,19 @@ export function useMusic() {
 
     const audio = new Audio();
     audio.preload = "auto";
-    audio.loop = true;
+    audio.loop = false;
     audio.volume = 0;
     audio.addEventListener("error", () => {
       setIsUnavailable(true);
       setIsPlaying(false);
       playingRef.current = false;
+    });
+    // À la fin d'un morceau, on passe automatiquement au suivant.
+    audio.addEventListener("ended", () => {
+      if (userStoppedRef.current) return;
+      const nextIndex = (trackIndexRef.current + 1) % TRACKS.length;
+      setTrackIndex(nextIndex);
+      playRef.current?.(nextIndex);
     });
     audioRef.current = audio;
     return audio;
@@ -137,6 +168,7 @@ export function useMusic() {
     },
     [fadeTo, getAudio],
   );
+  playRef.current = play;
 
   const toggle = useCallback(() => {
     if (playingRef.current) {

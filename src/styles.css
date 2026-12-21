@@ -2321,6 +2321,16 @@
     padding: 0.75rem 1.15rem;
     font-size: 0.78rem;
   }
+
+  .site-shell:has(.fab-make) footer {
+    padding-bottom: 5.25rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .site-shell:has(.fab-make) footer {
+    padding-right: 16rem;
+  }
 }
 
 /* ------------------------------------------------------------------ */
