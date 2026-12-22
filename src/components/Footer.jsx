@@ -47,7 +47,7 @@ export default function Footer() {
             Magie de Noël
           </span>
           <span className="text-[0.72rem] text-frost-100/55">
-            Créé par Carlos Assemou — fait avec ♥
+            Créé par Calos Assemou — fait avec ♥
           </span>
         </div>
 
