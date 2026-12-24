@@ -3,9 +3,7 @@ export function cleanName(value) {
 }
 
 export function makeCardLink(name) {
-  const url = new URL(window.location.href);
-  url.search = "";
-  url.hash = "";
+  const url = new URL("/carte", window.location.origin);
   url.searchParams.set("pour", name);
   return url.toString();
 }
