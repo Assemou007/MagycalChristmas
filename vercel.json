@@ -3,10 +3,6 @@
     {
       "source": "/carte",
       "destination": "/index.html"
-    },
-    {
-      "source": "/voeu",
-      "destination": "/index.html"
     }
   ]
 }
