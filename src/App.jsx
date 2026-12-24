@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import Background from "./components/Background.jsx";
 import Experience from "./components/Experience.jsx";
-import Footer from "./components/Footer.jsx";
+import Footer, { SupportDock } from "./components/Footer.jsx";
 import Home from "./components/Home.jsx";
 import Snow from "./components/Snow.jsx";
 import Topbar from "./components/Topbar.jsx";
@@ -114,6 +114,7 @@ export default function App() {
       </main>
 
       <Footer />
+      <SupportDock />
     </div>
   );
 }
